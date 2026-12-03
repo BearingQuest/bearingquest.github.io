@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-labelledby="t d">
+<title id="t">QuestCast timeline, July to November 2026</title>
+<desc id="d">23 Jul: Single script, one subject; Aug: LinkedIn drafts, topic menu; 20–27 Oct: Free provider, RSS, acceptance tests; 27 Oct–14 Nov: Package, CI checks, org move, rename; 23 Nov: First release, signed builds; 25–27 Nov: iPhone, compose links, PyPI</desc>
+<rect x="0.5" y="0.5" width="899" height="299" rx="12" fill="#FFFFFF" stroke="#D5DBE2"/>
+<text x="32" y="48" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1B365D">From one script to PyPI</text>
+<line x1="80" y1="150" x2="820" y2="150" stroke="#1B365D" stroke-width="3"/>
+<circle cx="80" cy="150" r="8" fill="#C85A27" stroke="#FFFFFF" stroke-width="2"/>
+<text x="80" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D" text-anchor="middle">23 Jul</text>
+<text x="80" y="111" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">Single script,</text>
+<text x="80" y="128" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">one subject</text>
+<circle cx="228" cy="150" r="8" fill="#C85A27" stroke="#FFFFFF" stroke-width="2"/>
+<text x="228" y="188" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D" text-anchor="middle">Aug</text>
+<text x="228" y="207" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">LinkedIn drafts,</text>
+<text x="228" y="224" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">topic menu</text>
+<circle cx="376" cy="150" r="8" fill="#C85A27" stroke="#FFFFFF" stroke-width="2"/>
+<text x="376" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D" text-anchor="middle">20–27 Oct</text>
+<text x="376" y="111" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">Free provider, RSS,</text>
+<text x="376" y="128" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">acceptance tests</text>
+<circle cx="524" cy="150" r="8" fill="#C85A27" stroke="#FFFFFF" stroke-width="2"/>
+<text x="524" y="188" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D" text-anchor="middle">27 Oct–14 Nov</text>
+<text x="524" y="207" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">Package, CI checks,</text>
+<text x="524" y="224" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">org move, rename</text>
+<circle cx="672" cy="150" r="8" fill="#C85A27" stroke="#FFFFFF" stroke-width="2"/>
+<text x="672" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D" text-anchor="middle">23 Nov</text>
+<text x="672" y="111" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">First release,</text>
+<text x="672" y="128" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">signed builds</text>
+<circle cx="820" cy="150" r="8" fill="#C85A27" stroke="#FFFFFF" stroke-width="2"/>
+<text x="820" y="188" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D" text-anchor="middle">25–27 Nov</text>
+<text x="820" y="207" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">iPhone, compose</text>
+<text x="820" y="224" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40" text-anchor="middle">links, PyPI</text>
+<text x="32" y="280" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#5B6B7F">Dates from the repository history and the project&#x27;s status record (Dusten&#x27;s local dates).</text>
+</svg>

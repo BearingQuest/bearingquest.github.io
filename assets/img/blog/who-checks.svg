@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520" role="img" aria-labelledby="t d">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C85A27"/></marker></defs>
+<title id="t">Who writes and who checks in QuestCast</title>
+<desc id="d">Writes: Claude Code, Writes the code and the unit tests; ChatGPT (another vendor), Drafted the acceptance tests from the written requirements alone. Checks: Acceptance tests (36), Patched by Claude, approved by Dusten; frozen: CI fails unapproved changes; Claude, in a separate chat, Reviews every plan and diff against the requirements; CI on every pull request, Secret scan, Semgrep, dependency audit, CodeQL, workflow scan. Approves: Dusten, Approves every merge, release and PyPI upload.</desc>
+<rect x="0.5" y="0.5" width="859" height="519" rx="12" fill="#FFFFFF" stroke="#D5DBE2"/>
+<text x="32" y="48" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1B365D">Who writes, who checks</text>
+<text x="32" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Writes</text>
+<rect x="32" y="184" width="228" height="90" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<text x="46" y="210" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D">Claude Code</text>
+<text x="46" y="232" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Writes the code and</text>
+<text x="46" y="250" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">the unit tests</text>
+<rect x="32" y="290" width="228" height="108" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<text x="46" y="316" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D">ChatGPT (another vendor)</text>
+<text x="46" y="338" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Drafted the acceptance tests</text>
+<text x="46" y="356" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">from the written</text>
+<text x="46" y="374" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">requirements alone</text>
+<line x1="270" y1="291" x2="310" y2="291" stroke="#1B365D" stroke-width="2" marker-end="url(#a)"/>
+<text x="320" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Checks</text>
+<rect x="320" y="122" width="228" height="108" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<text x="334" y="148" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D">Acceptance tests (36)</text>
+<text x="334" y="170" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Patched by Claude, approved</text>
+<text x="334" y="188" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">by Dusten; frozen: CI fails</text>
+<text x="334" y="206" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">unapproved changes</text>
+<rect x="320" y="246" width="228" height="90" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<text x="334" y="272" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D">Claude, in a separate chat</text>
+<text x="334" y="294" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Reviews every plan and diff</text>
+<text x="334" y="312" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">against the requirements</text>
+<rect x="320" y="352" width="228" height="108" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<text x="334" y="378" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D">CI on every pull request</text>
+<text x="334" y="400" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Secret scan, Semgrep,</text>
+<text x="334" y="418" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">dependency audit, CodeQL,</text>
+<text x="334" y="436" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">workflow scan</text>
+<line x1="558" y1="291" x2="598" y2="291" stroke="#1B365D" stroke-width="2" marker-end="url(#a)"/>
+<text x="608" y="92" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Approves</text>
+<rect x="608" y="246" width="228" height="90" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<text x="622" y="272" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1B365D">Dusten</text>
+<text x="622" y="294" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Approves every merge,</text>
+<text x="622" y="312" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">release and PyPI upload</text>
+<text x="32" y="500" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#5B6B7F">Claude and Claude Code are Anthropic&#x27;s; ChatGPT is OpenAI&#x27;s. Breaking the code on purpose checks the tests themselves.</text>
+</svg>
