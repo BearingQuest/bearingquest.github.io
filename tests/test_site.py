@@ -308,8 +308,17 @@ EXPECTED_ASSET_HASHES = {
     "assets/img/blog/guardrail-layers.svg": (
         "63aa5ca3182421a9980c529625a1817cc61b0f281d7d39942fea4622121db6c4"
     ),
+    "assets/img/blog/questcast-timeline.svg": (
+        "232a03a21c2d49378456a0636496486db8bc34274a5b93f48b2efb71122e4e89"
+    ),
+    "assets/img/blog/release-chain.svg": (
+        "097d039da8cb96964ab80d421ddc6d7ffc5291b738103bff765637dba32c13eb"
+    ),
     "assets/img/blog/rollout-timeline.svg": (
         "3f163253e66a7c8dc4d014fa0efecb7fd1ea0abfc97dbc2b77a6e6b8dbcbb3db"
+    ),
+    "assets/img/blog/who-checks.svg": (
+        "448f1b62699d6d6d0e08ecc1e250ebd714a49712ff12088b81780b07b644cac9"
     ),
     "assets/img/bearing-quest-lockup-on-dark.svg": (
         "6a34f44ae1bd1880d9ff1e14628f7c4c3947a90a7113a81934e20ab7d08ea981"

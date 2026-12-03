@@ -16,6 +16,7 @@ PAGES = [
     ("/resume.html", 200),
     ("/blog/", 200),
     ("/blog/baseline-rollout.html", 200),
+    ("/blog/questcast-to-pypi.html", 200),
     ("/a/b/c", 404),
 ]
 NAV_HREFS = {"index.html", "about.html", "resume.html", "blog/"}
