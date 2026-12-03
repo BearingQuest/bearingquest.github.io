@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 640" width="860" height="640" role="img" aria-labelledby="t d">
+<title id="t">QuestCast&#x27;s path from a tag to PyPI</title>
+<desc id="d">1. Release workflow builds once: Wheel, source archive and SBOM, each with a signed provenance record naming the repository, workflow and tag. Stops at a draft.; 2. Dusten verifies the draft, then publishes: gh attestation verify, with the signer pinned to release.yml. Published releases can&#x27;t be changed. (Human gate); 3. PyPI workflow re-verifies: A read-only job downloads the release files and checks each record again, for this exact tag.; 4. Protected environment waits: The upload job runs only for v* tags, and only after Dusten approves it. (Human gate); 5. Trusted Publishing uploads: A short-lived token from GitHub, no stored PyPI secret. PyPI adds its own provenance record. (No stored secret). Rehearsed on TestPyPI first; the files on PyPI have the same SHA-256 hashes as the verified release.</desc>
+<rect x="0.5" y="0.5" width="859" height="639" rx="12" fill="#FFFFFF" stroke="#D5DBE2"/>
+<text x="32" y="48" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1B365D">From tag to PyPI</text>
+<line x1="56" y1="124.0" x2="56" y2="532.0" stroke="#1B365D" stroke-width="3"/>
+<rect x="92" y="82" width="736" height="84" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<circle cx="56" cy="124.0" r="16" fill="#1B365D" stroke="#C85A27" stroke-width="3"/>
+<text x="56" y="129.0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="108" y="109" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Release workflow builds once</text>
+<text x="108" y="132" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Wheel, source archive and SBOM, each with a signed provenance</text>
+<text x="108" y="150" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">record naming the repository, workflow and tag. Stops at a draft.</text>
+<rect x="92" y="184" width="736" height="84" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<circle cx="56" cy="226.0" r="16" fill="#1B365D" stroke="#C85A27" stroke-width="3"/>
+<text x="56" y="231.0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="108" y="211" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Dusten verifies the draft, then publishes</text>
+<text x="108" y="234" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">gh attestation verify, with the signer pinned to release.yml.</text>
+<text x="108" y="252" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Published releases can&#x27;t be changed.</text>
+<rect x="682" y="196" width="132" height="24" rx="12" fill="#1B365D"/>
+<text x="748.0" y="213" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Human gate</text>
+<rect x="92" y="286" width="736" height="84" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<circle cx="56" cy="328.0" r="16" fill="#1B365D" stroke="#C85A27" stroke-width="3"/>
+<text x="56" y="333.0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="108" y="313" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">PyPI workflow re-verifies</text>
+<text x="108" y="336" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">A read-only job downloads the release files and checks each</text>
+<text x="108" y="354" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">record again, for this exact tag.</text>
+<rect x="92" y="388" width="736" height="84" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<circle cx="56" cy="430.0" r="16" fill="#1B365D" stroke="#C85A27" stroke-width="3"/>
+<text x="56" y="435.0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="108" y="415" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Protected environment waits</text>
+<text x="108" y="438" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">The upload job runs only for v* tags, and only after</text>
+<text x="108" y="456" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">Dusten approves it.</text>
+<rect x="682" y="400" width="132" height="24" rx="12" fill="#1B365D"/>
+<text x="748.0" y="417" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Human gate</text>
+<rect x="92" y="490" width="736" height="84" rx="8" fill="#F4F6F8" stroke="#D5DBE2"/>
+<circle cx="56" cy="532.0" r="16" fill="#1B365D" stroke="#C85A27" stroke-width="3"/>
+<text x="56" y="537.0" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="108" y="517" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B365D">Trusted Publishing uploads</text>
+<text x="108" y="540" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">A short-lived token from GitHub, no stored PyPI secret.</text>
+<text x="108" y="558" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#3A3D40">PyPI adds its own provenance record.</text>
+<rect x="682" y="502" width="132" height="24" rx="12" fill="#1B365D"/>
+<text x="748.0" y="519" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">No stored secret</text>
+<text x="32" y="612" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#5B6B7F">Rehearsed end to end on TestPyPI first. The files on PyPI have the same SHA-256 hashes as the verified release.</text>
+</svg>
