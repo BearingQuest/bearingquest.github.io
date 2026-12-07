@@ -27,7 +27,7 @@ dev = [
 ]
 # Builds the blog (pelicanconf.py, theme/, content/blog); the output ships.
 site = [
-  "markdown==3.11.3",
+  "markdown==3.11.4",
   "pelican==4.12.0",
 ]
 
