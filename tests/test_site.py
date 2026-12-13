@@ -807,17 +807,40 @@ def test_r4_r6_index_and_about_keep_the_approved_text() -> None:
             assert normalize(line) in text, f"{name}: missing {line}"
 
 
+class ScriptTags(HTMLParser):
+    """Every <script> start tag with its attributes and whether it sits inside <head>.
+    HTMLParser lowercases tag and attribute names, so <SCRIPT> is found as well."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.scripts: list[tuple[dict[str, str | None], bool]] = []
+        self._in_head = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "head":
+            self._in_head = True
+        elif tag == "script":
+            self.scripts.append((dict(attrs), self._in_head))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "head":
+            self._in_head = False
+
+
 @pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
 def test_r13_theme_script_is_the_only_script_and_blocks_in_the_head(path: Path) -> None:
     """R13: the same-origin theme script is a plain <script src> in <head>, with no defer,
     async or module type, so it sets the theme before first paint; it is the only script."""
-    html = path.read_text(encoding="utf-8")
-    head = re.search(r"<head>.*?</head>", html, re.DOTALL)
-    assert head, page_id(path)
-    scripts = re.findall(r"<script\b[^>]*>", html)
-    assert len(scripts) == 1, f"{page_id(path)}: {scripts}"
-    assert re.fullmatch(r'<script src="/?assets/js/theme\.js">', scripts[0]), scripts[0]
-    assert scripts[0] in head.group(0), f"{page_id(path)}: the script is outside <head>"
+    parser = ScriptTags()
+    parser.feed(path.read_text(encoding="utf-8"))
+    assert len(parser.scripts) == 1, f"{page_id(path)}: {parser.scripts}"
+    attributes, in_head = parser.scripts[0]
+    # Exactly one attribute, src: any defer, async, type or other attribute fails.
+    assert attributes in (
+        {"src": "/assets/js/theme.js"},
+        {"src": "assets/js/theme.js"},
+    ), f"{page_id(path)}: {attributes}"
+    assert in_head, f"{page_id(path)}: the script is outside <head>"
 
 
 def test_r13_theme_script_applies_the_theme_at_load_and_guards_storage() -> None:
