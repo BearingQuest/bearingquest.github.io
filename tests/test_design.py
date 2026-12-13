@@ -109,14 +109,14 @@ def color_token_problems(css: str) -> list[str]:
     return problems
 
 
-def test_every_css_color_token_matches_its_design_source() -> None:
+def test_r12_every_css_color_token_matches_its_design_source() -> None:
     """R12: site.css color tokens match docs/design/tokens.json in light and dark."""
     css = CSS_PATH.read_text(encoding="utf-8")
     assert len(token_blocks(css)) == 4
     assert color_token_problems(css) == []
 
 
-def test_tokens_json_has_the_recorded_hash() -> None:
+def test_r12_tokens_json_has_the_recorded_hash() -> None:
     """R12: tokens.json matches the hash recorded in docs/design.md."""
     design = (ROOT / "docs/design.md").read_text(encoding="utf-8")
     recorded = re.search(r"tokens\.json`[^\n]*?SHA-256 `([0-9a-f]{64})`", design)
@@ -125,7 +125,7 @@ def test_tokens_json_has_the_recorded_hash() -> None:
     assert actual == recorded.group(1)
 
 
-def test_logos_match_the_site_images() -> None:
+def test_r12_logos_match_the_site_images() -> None:
     """R12: the site logos are the hash-pinned design logos."""
     logos = {path.name for path in (DESIGN / "logos").iterdir()}
     images = {path.name for path in (ROOT / "assets/img").glob("*.svg")}
@@ -202,7 +202,7 @@ def css_rules() -> dict[str, dict[str, str]]:
     return rules
 
 
-def test_blog_heading_and_hero_rules_are_scoped_to_the_post() -> None:
+def test_r17_r19_blog_heading_and_hero_rules_are_scoped_to_the_post() -> None:
     """R17, R19: the blog's heading sizes and hero strip are under .post, so the global h1 and
     h2 rules (the home page's sizes) are unchanged."""
     rules = css_rules()
