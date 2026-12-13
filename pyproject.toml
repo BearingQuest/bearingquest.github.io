@@ -19,7 +19,7 @@ override-dependencies = ["pygments>=2.20.0"]
 dev = [
   "defusedxml==0.7.1",
   "pip-audit==2.10.1",
-  "playwright==1.65.2",
+  "playwright==1.65.3",
   "pytest>=8,<10",
   "pytest-playwright==0.10.0",
   "pyyaml==6.0.4",
