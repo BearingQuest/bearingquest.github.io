@@ -42,7 +42,7 @@ def sbom(tmp_path: Path) -> dict[str, Any]:
     return json.loads(out.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
 
 
-def test_sbom_is_cyclonedx_1_5_and_lists_pelican_at_the_locked_version(tmp_path: Path) -> None:
+def test_r22_sbom_is_cyclonedx_1_5_and_lists_pelican_at_the_locked_version(tmp_path: Path) -> None:
     data = sbom(tmp_path)
     assert data["bomFormat"] == "CycloneDX"
     assert data["specVersion"] == "1.5"
@@ -50,7 +50,7 @@ def test_sbom_is_cyclonedx_1_5_and_lists_pelican_at_the_locked_version(tmp_path:
     assert versions["pelican"] == locked_version("pelican")
 
 
-def test_sbom_has_no_package_from_the_dev_group(tmp_path: Path) -> None:
+def test_r22_sbom_has_no_package_from_the_dev_group(tmp_path: Path) -> None:
     """A package listed in the dev group must not reach the SBOM, even through the site group."""
     dev = group("dev")
     assert "defusedxml" in dev  # the list comes from pyproject.toml, not from here
@@ -59,7 +59,7 @@ def test_sbom_has_no_package_from_the_dev_group(tmp_path: Path) -> None:
     assert group("site") <= names
 
 
-def test_pages_build_runs_the_makefile_sbom_command_and_uploads_it_for_90_days() -> None:
+def test_r22_pages_build_runs_the_makefile_sbom_command_and_uploads_it_for_90_days() -> None:
     build = yaml.safe_load(PAGES.read_text(encoding="utf-8"))["jobs"]["build"]
     step_runs = [s["run"] for s in build["steps"] if "run" in s]
     assert [line.strip() for line in step_runs[1].splitlines()] == recipe("sbom")

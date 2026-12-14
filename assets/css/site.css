@@ -556,6 +556,36 @@ main {
   color: var(--muted);
 }
 
+.post .table-scroll {
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.post .table-scroll:focus-visible {
+  border-radius: 0.125rem;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.post table {
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.post th,
+.post td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  overflow-wrap: normal;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post th {
+  color: var(--heading);
+}
+
 .resume section + section {
   padding-top: 2.25rem;
   border-top: 1px solid var(--border);

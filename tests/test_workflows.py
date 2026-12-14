@@ -46,7 +46,7 @@ def all_steps() -> list[tuple[Path, str, dict[str, Any]]]:
     return [(path, name, step) for path, name, job in all_jobs() for step in job["steps"]]
 
 
-def test_ci_has_exactly_the_six_required_jobs() -> None:
+def test_r16_ci_has_exactly_the_six_required_jobs() -> None:
     """R16: ci.yml runs the six required checks."""
     jobs = load(CI)["jobs"]
     assert set(jobs) == REQUIRED_CHECKS
@@ -54,7 +54,7 @@ def test_ci_has_exactly_the_six_required_jobs() -> None:
         assert job["name"] == key
 
 
-def test_required_checks_in_main_ruleset_match_ci_jobs() -> None:
+def test_r16_required_checks_in_main_ruleset_match_ci_jobs() -> None:
     """R16: the main ruleset requires exactly the CI jobs."""
     ruleset = json.loads((RULESET_DIR / "main.json").read_text(encoding="utf-8"))
     rule = next(r for r in ruleset["rules"] if r["type"] == "required_status_checks")
@@ -69,8 +69,9 @@ def test_required_checks_in_main_ruleset_match_ci_jobs() -> None:
     assert rule["parameters"]["strict_required_status_checks_policy"] is True
 
 
-def test_rulesets_have_the_agreed_shape() -> None:
-    """R16: main takes only reviewed pull requests with passing checks, with no bypass."""
+def test_r16_rulesets_have_the_agreed_shape() -> None:
+    """R16: main takes only reviewed pull requests with passing checks, every review
+    conversation resolved, and no bypass."""
     main = json.loads((RULESET_DIR / "main.json").read_text(encoding="utf-8"))
     tags = json.loads((RULESET_DIR / "release-tags.json").read_text(encoding="utf-8"))
     assert (main["target"], main["enforcement"], main["bypass_actors"]) == ("branch", "active", [])
@@ -83,6 +84,8 @@ def test_rulesets_have_the_agreed_shape() -> None:
         "required_status_checks",
         "code_scanning",
     ]
+    pull_request = next(rule for rule in main["rules"] if rule["type"] == "pull_request")
+    assert pull_request["parameters"]["required_review_thread_resolution"] is True
     assert (tags["target"], tags["enforcement"], tags["bypass_actors"]) == ("tag", "active", [])
     assert tags["conditions"]["ref_name"]["include"] == ["refs/tags/v*"]
     assert [r["type"] for r in tags["rules"]] == ["deletion", "non_fast_forward", "update"]
@@ -368,7 +371,7 @@ def test_claude_review_turns_the_sandbox_off_and_keeps_one_tool() -> None:
     )
 
 
-def test_scorecard_and_claude_review_are_not_required_checks() -> None:
+def test_r16_scorecard_and_claude_review_are_not_required_checks() -> None:
     ruleset = json.loads((RULESET_DIR / "main.json").read_text(encoding="utf-8"))
     rule = next(r for r in ruleset["rules"] if r["type"] == "required_status_checks")
     contexts = {c["context"] for c in rule["parameters"]["required_status_checks"]}
@@ -427,7 +430,7 @@ PAGES = WORKFLOW_DIR / "pages.yml"
 SHA_PIN = re.compile(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}")
 
 
-def test_pages_build_installs_uv_pinned_with_caching_off_and_reads_only() -> None:
+def test_r20_pages_build_installs_uv_pinned_with_caching_off_and_reads_only() -> None:
     """R20: the Pages build job installs uv from a commit-pinned action with the cache off,
     holds only contents: read, and leaves the dev group out of the blog build."""
     workflow = load(PAGES)
@@ -462,7 +465,7 @@ def smoke_jobs() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
     ]
 
 
-def test_smoke_runs_after_each_deploy_and_daily_on_a_schedule() -> None:
+def test_r23_smoke_runs_after_each_deploy_and_daily_on_a_schedule() -> None:
     """R23: pages.yml runs the check after a deploy on main; smoke.yml runs it daily."""
     after = load(PAGES)["jobs"]["smoke"]
     assert after["needs"] == "deploy"
@@ -476,7 +479,7 @@ def test_smoke_runs_after_each_deploy_and_daily_on_a_schedule() -> None:
     assert "workflow_run" not in SMOKE.read_text(encoding="utf-8")
 
 
-def test_smoke_jobs_are_read_only_timed_secretless_and_run_the_same_script() -> None:
+def test_r23_smoke_jobs_are_read_only_timed_secretless_and_run_the_same_script() -> None:
     for name, workflow, job in smoke_jobs():
         # Inherited, never set on the job: the effective permission is contents: read.
         assert workflow["permissions"] == {"contents": "read"}, name
