@@ -24,7 +24,7 @@ def prd_ids() -> list[str]:
     return ids
 
 
-def test_names() -> list[str]:
+def collect_test_names() -> list[str]:
     """Every test function name under tests/, e2e included."""
     names = []
     for path in sorted(TESTS.rglob("test_*.py")):
@@ -42,7 +42,7 @@ def test_names() -> list[str]:
 def cited_ids() -> dict[str, list[str]]:
     """Requirement ID -> the test names that carry it."""
     cited: dict[str, list[str]] = {}
-    for name in test_names():
+    for name in collect_test_names():
         for match in ID_IN_NAME.finditer(name):
             cited.setdefault(f"R{match.group(1)}", []).append(name)
     return cited
