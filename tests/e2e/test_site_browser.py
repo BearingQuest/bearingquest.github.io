@@ -17,6 +17,8 @@ PAGES = [
     ("/blog/", 200),
     ("/blog/baseline-rollout.html", 200),
     ("/blog/questcast-to-pypi.html", 200),
+    ("/blog/shifting-security-left.html", 200),
+    ("/blog/building-risk-trainer.html", 200),
     ("/a/b/c", 404),
 ]
 NAV_HREFS = {"index.html", "about.html", "resume.html", "blog/"}
@@ -44,7 +46,7 @@ def choose_theme(page: Page, name: str) -> None:
 
 
 @page_params
-def test_page_loads_without_console_errors_or_csp_violations(
+def test_r15_page_loads_without_console_errors_or_csp_violations(
     page: Page, base_url: str, path: str, status: int
 ) -> None:
     """R15: no page load raises a CSP violation."""
@@ -72,7 +74,7 @@ def test_page_loads_without_console_errors_or_csp_violations(
 
 
 @page_params
-def test_tab_reaches_the_theme_switch_and_every_nav_link_with_a_focus_indicator(
+def test_r14_tab_reaches_the_theme_switch_and_every_nav_link_with_a_focus_indicator(
     page: Page, base_url: str, path: str, status: int
 ) -> None:
     """R14: keyboard reaches every control with a visible focus indicator."""
@@ -106,7 +108,7 @@ def test_tab_reaches_the_theme_switch_and_every_nav_link_with_a_focus_indicator(
 
 
 @page_params
-def test_theme_auto_light_and_dark_apply_and_persist(
+def test_r13_theme_auto_light_and_dark_apply_and_persist(
     page: Page, base_url: str, path: str, status: int
 ) -> None:
     """R13: Auto, Light and Dark themes apply and persist."""
@@ -142,7 +144,9 @@ def test_theme_auto_light_and_dark_apply_and_persist(
 
 
 @page_params
-def test_no_horizontal_scroll_at_360px(page: Page, base_url: str, path: str, status: int) -> None:
+def test_r14_no_horizontal_scroll_at_360px(
+    page: Page, base_url: str, path: str, status: int
+) -> None:
     """R14: no horizontal scroll on a narrow screen."""
     page.set_viewport_size({"width": 360, "height": 800})
     page.goto(base_url + path)
@@ -153,7 +157,21 @@ def test_no_horizontal_scroll_at_360px(page: Page, base_url: str, path: str, sta
     assert widths[0] <= widths[1], widths
 
 
-def test_nested_missing_path_gets_the_styled_404_page(page: Page, base_url: str) -> None:
+@page_params
+def test_r14_no_horizontal_scroll_at_320px(
+    page: Page, base_url: str, path: str, status: int
+) -> None:
+    """R14: no horizontal scroll at 320 px, the width the requirement names, on every page."""
+    page.set_viewport_size({"width": 320, "height": 800})
+    page.goto(base_url + path)
+    page.wait_for_load_state("networkidle")
+    widths = page.evaluate(
+        "[document.documentElement.scrollWidth, document.documentElement.clientWidth]"
+    )
+    assert widths[0] <= widths[1], widths
+
+
+def test_r3_nested_missing_path_gets_the_styled_404_page(page: Page, base_url: str) -> None:
     """R3: a missing path at any depth returns the styled 404 page."""
     responses: dict[str, int] = {}
     page.on("response", lambda r: responses.__setitem__(urlsplit(r.url).path, r.status))
@@ -173,7 +191,7 @@ def test_nested_missing_path_gets_the_styled_404_page(page: Page, base_url: str)
 
 
 @page_params
-def test_no_request_leaves_the_local_origin(
+def test_r15_no_request_leaves_the_local_origin(
     page: Page, base_url: str, path: str, status: int
 ) -> None:
     """R15: no request leaves the site's own origin."""
@@ -187,7 +205,9 @@ def test_no_request_leaves_the_local_origin(
 
 
 @pytest.mark.parametrize("theme", ["Light", "Dark"])
-def test_resume_has_no_horizontal_scroll_at_320px(page: Page, base_url: str, theme: str) -> None:
+def test_r14_resume_has_no_horizontal_scroll_at_320px(
+    page: Page, base_url: str, theme: str
+) -> None:
     """R14: the resume has no horizontal scroll at 320 px."""
     page.set_viewport_size({"width": 320, "height": 800})
     page.goto(base_url + "/resume.html")
@@ -203,7 +223,7 @@ def test_resume_has_no_horizontal_scroll_at_320px(page: Page, base_url: str, the
     assert opened[0] <= opened[1], opened
 
 
-def test_resume_details_open_and_close_from_the_keyboard(page: Page, base_url: str) -> None:
+def test_r7_r14_resume_details_open_and_close_from_the_keyboard(page: Page, base_url: str) -> None:
     """R7, R14: resume details sections work from the keyboard."""
     page.goto(base_url + "/resume.html")
     summaries = page.locator("details > summary")

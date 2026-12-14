@@ -73,7 +73,7 @@ def newest_post_slug() -> str:
     return max(posts)[1]
 
 
-def test_the_url_list_is_fixed_https_only_and_covers_r23() -> None:
+def test_r23_the_url_list_is_fixed_https_only() -> None:
     urls = [t.url for t in smoke.TARGETS]
     assert len(urls) == len(set(urls)) == 5
     assert all(u.startswith("https://bearingquest.com/") for u in urls)
@@ -96,7 +96,7 @@ def test_the_url_list_is_fixed_https_only_and_covers_r23() -> None:
         "ftp://bearingquest.com/",
     ],
 )
-def test_it_refuses_http_and_other_hosts(url: str) -> None:
+def test_r23_it_refuses_http_and_other_hosts(url: str) -> None:
     with pytest.raises(ValueError, match="only https"):
         smoke.check_url(url)
     with pytest.raises(ValueError, match="only https"):
@@ -105,7 +105,7 @@ def test_it_refuses_http_and_other_hosts(url: str) -> None:
         smoke.SameHostRedirects().redirect_request(None, None, 301, "", {}, url)
 
 
-def test_the_opener_verifies_certificates_and_never_leaves_the_host() -> None:
+def test_r23_the_opener_verifies_certificates_and_never_leaves_the_host() -> None:
     opener = smoke.make_opener()
     https = next(h for h in opener.handlers if hasattr(h, "_context"))
     assert https._context.verify_mode == ssl.CERT_REQUIRED
@@ -113,7 +113,7 @@ def test_the_opener_verifies_certificates_and_never_leaves_the_host() -> None:
     assert any(isinstance(h, smoke.SameHostRedirects) for h in opener.handlers)
 
 
-def test_parsing_checks_status_title_content_type_and_the_csp_tag() -> None:
+def test_r23_parsing_checks_status_title_content_type_and_the_csp_tag() -> None:
     page = smoke.Target("https://bearingquest.com/", title="Hello | Bearing Quest")
     good = PAGE.format(title="Hello |\n  Bearing Quest")
     assert smoke.problems(page, 200, "text/html", good) == []
@@ -149,7 +149,7 @@ def test_it_gives_up_after_three_tries_and_does_not_retry_a_404() -> None:
     assert not_found.calls == 1
 
 
-def test_run_prints_one_line_per_url_and_exits_non_zero_on_any_failure() -> None:
+def test_r23_run_prints_one_line_per_url_and_exits_non_zero_on_any_failure() -> None:
     def responses(skip_csp: bool) -> list[FakeResponse]:
         out = []
         for target in smoke.TARGETS:

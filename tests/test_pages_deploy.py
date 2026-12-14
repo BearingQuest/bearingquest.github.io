@@ -21,7 +21,7 @@ TRIGGERS = WORKFLOW.get("on", WORKFLOW.get(True))
 JOBS = WORKFLOW["jobs"]
 
 # Tracked root entries that stay in the repo but are never published. A new
-# root file or folder fails test_every_root_entry_is_classified until it is
+# root file or folder fails test_r2_every_root_entry_is_classified until it is
 # added here or to site-files.txt.
 NOT_PUBLISHED = {
     ".claude",
@@ -103,7 +103,7 @@ def published_files() -> set[str]:
     return published
 
 
-def test_site_files_entries_are_safe_and_exist() -> None:
+def test_r2_site_files_entries_are_safe_and_exist() -> None:
     """R2: site-files.txt lists only safe paths that exist."""
     entries = site_entries()
     assert entries
@@ -117,14 +117,14 @@ def test_site_files_entries_are_safe_and_exist() -> None:
         assert not target.is_symlink(), f"listed path is a symlink: {entry}"
 
 
-def test_every_root_html_page_is_listed() -> None:
+def test_r2_every_root_html_page_is_listed() -> None:
     """R2: every root HTML page is published."""
     pages = {path.name for path in ROOT.glob("*.html")}
     assert pages
     assert pages <= set(site_entries())
 
 
-def test_every_root_entry_is_classified() -> None:
+def test_r2_every_root_entry_is_classified() -> None:
     """R2: every tracked root file is published or on the not-published list."""
     root_entries = {PurePosixPath(name).parts[0] for name in tracked_files()}
     listed = {PurePosixPath(entry).parts[0] for entry in site_entries()}
@@ -135,7 +135,7 @@ def test_every_root_entry_is_classified() -> None:
     assert not stale, f"NOT_PUBLISHED names untracked entries: {sorted(stale)}"
 
 
-def test_repo_files_are_never_published() -> None:
+def test_r2_repo_files_are_never_published() -> None:
     """R2: repo files are never in the published set."""
     for entry in site_entries():
         assert PurePosixPath(entry).parts[0] not in NEVER_PUBLISHED, entry
@@ -185,7 +185,7 @@ def blog_files() -> set[str]:
     }
 
 
-def test_published_links_resolve_inside_the_published_set() -> None:
+def test_r2_r9_published_links_resolve_inside_the_published_set() -> None:
     """R2, R9: the hand-written pages' links, blog/ included, resolve inside what deploys."""
     published = published_files() | blog_files()
     pages = sorted(name for name in published_files() if name.endswith(".html"))
@@ -282,7 +282,7 @@ def test_build_script_reads_only_site_files_and_fails_closed() -> None:
 BLOG_SCRIPT = ROOT / "scripts/build-blog.sh"
 
 
-def test_blog_build_script_follows_repo_06_and_is_run_through_its_shebang() -> None:
+def test_r20_blog_build_script_follows_repo_06_and_is_run_through_its_shebang() -> None:
     """R20, REPO-06: build-blog.sh is portable bash, runs the locked Pelican and fails on
     any warning."""
     text = BLOG_SCRIPT.read_text(encoding="utf-8")
@@ -297,7 +297,7 @@ def test_blog_build_script_follows_repo_06_and_is_run_through_its_shebang() -> N
     assert "scripts/build-blog.sh --no-dev" in site and "scripts/build-blog.sh >&2" in site
 
 
-def test_build_script_output_is_the_published_set_and_no_repo_files(tmp_path: Path) -> None:
+def test_r2_build_script_output_is_the_published_set_and_no_repo_files(tmp_path: Path) -> None:
     """R2: the build output is exactly the published set."""
     out = tmp_path / "site"
     run(["bash", str(BUILD_SCRIPT), str(out)], cwd=tmp_path, check=True, capture_output=True)

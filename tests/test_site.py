@@ -55,12 +55,12 @@ def parse_html(path: Path) -> SiteParser:
 
 
 @pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
-def test_exact_csp_meta_tag(path: Path) -> None:
+def test_r15_exact_csp_meta_tag(path: Path) -> None:
     """R15: every page carries the exact Content-Security-Policy meta tag."""
     assert CSP in path.read_text(encoding="utf-8")
 
 
-def test_external_urls_only_appear_in_anchor_hrefs() -> None:
+def test_r15_external_urls_only_appear_in_anchor_hrefs() -> None:
     """R15: no third-party script, font or stylesheet URL; external URLs only in anchors."""
     css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
     assert not re.search(r"url\(\s*['\"]?https?://", css, re.IGNORECASE)
@@ -80,7 +80,7 @@ def test_external_urls_only_appear_in_anchor_hrefs() -> None:
 
 
 @pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
-def test_no_inline_script_or_style(path: Path) -> None:
+def test_r15_no_inline_script_or_style(path: Path) -> None:
     """R15: no inline script, style block or style attribute."""
     text = path.read_text(encoding="utf-8")
     parser = parse_html(path)
@@ -90,7 +90,7 @@ def test_no_inline_script_or_style(path: Path) -> None:
 
 
 @pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
-def test_internal_links_and_assets_resolve(path: Path) -> None:
+def test_r3_r20_internal_links_and_assets_resolve(path: Path) -> None:
     """R3, R20: every local link and asset on every built page, blog pages included, resolves."""
     parser = parse_html(path)
     for tag, attrs in parser.start_tags:
@@ -116,7 +116,7 @@ def test_internal_links_and_assets_resolve(path: Path) -> None:
 
 
 @pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
-def test_images_have_accessible_alt_text(path: Path) -> None:
+def test_r14_images_have_accessible_alt_text(path: Path) -> None:
     """R14: every image has alt text or a presentation role."""
     parser = parse_html(path)
     for tag, attrs in parser.start_tags:
@@ -127,7 +127,7 @@ def test_images_have_accessible_alt_text(path: Path) -> None:
 
 
 @pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
-def test_one_h1_and_a_title(path: Path) -> None:
+def test_r14_one_h1_and_a_title(path: Path) -> None:
     """R14: one h1 per page."""
     parser = parse_html(path)
     tags = [tag for tag, _ in parser.start_tags]
@@ -135,7 +135,7 @@ def test_one_h1_and_a_title(path: Path) -> None:
     assert tags.count("title") == 1
 
 
-def test_no_phone_numbers_or_email_addresses_in_html() -> None:
+def test_r7_no_phone_numbers_or_email_addresses_in_html() -> None:
     """R7: no phone number or email address on any page."""
     phone = re.compile(r"\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}")
     email = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.IGNORECASE)
@@ -145,7 +145,7 @@ def test_no_phone_numbers_or_email_addresses_in_html() -> None:
         assert not email.search(text), f"{path.name}: email address found"
 
 
-def test_bearing_quest_is_not_presented_as_an_organization() -> None:
+def test_r10_bearing_quest_is_not_presented_as_an_organization() -> None:
     """R10: no page describes Bearing Quest as a company, firm, studio or employer."""
     prohibited = r"(?:company|firm|studio|our\s+team|employer)"
     for path in HTML_FILES:
@@ -202,7 +202,7 @@ def contrast_ratio(first: str, second: str) -> float:
     return (lighter + 0.05) / (darker + 0.05)
 
 
-def test_token_contrast_in_both_themes() -> None:
+def test_r14_token_contrast_in_both_themes() -> None:
     """R14: text 4.5:1 and focus and control edges 3:1 in both themes."""
     css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
     themes = {
@@ -231,7 +231,7 @@ def test_token_contrast_in_both_themes() -> None:
             )
 
 
-def test_theme_token_blocks_match() -> None:
+def test_r12_r13_theme_token_blocks_match() -> None:
     """R12, R13: the light and dark token blocks define the same tokens."""
     css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
     media = css_block(css, "@media (prefers-color-scheme: dark)")
@@ -246,7 +246,7 @@ def test_theme_token_blocks_match() -> None:
     assert light_root == explicit_light
 
 
-def test_404_internal_references_are_root_absolute() -> None:
+def test_r3_404_internal_references_are_root_absolute() -> None:
     """R3: 404.html links and styles work at any path depth."""
     parser = parse_html(ROOT / "404.html")
     for tag, attrs in parser.start_tags:
@@ -262,10 +262,20 @@ def test_404_internal_references_are_root_absolute() -> None:
             )
 
 
-def test_theme_option_labels_show_keyboard_focus() -> None:
+def test_r14_theme_option_labels_show_keyboard_focus() -> None:
     """R14: the theme switch shows a visible focus ring."""
     css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
     block = css_block(css, ".theme-options label:has(input:focus-visible)")
+    declarations = declarations_from_block(block)
+    assert declarations.get("outline") == "3px solid var(--focus)"
+    assert declarations.get("outline-offset") == "2px"
+
+
+def test_r14_table_scroll_regions_show_keyboard_focus() -> None:
+    """R14: a post's scrolling table wrapper (a keyboard-focusable region) shows the
+    same visible focus ring as the other controls."""
+    css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+    block = css_block(css, ".post .table-scroll:focus-visible")
     declarations = declarations_from_block(block)
     assert declarations.get("outline") == "3px solid var(--focus)"
     assert declarations.get("outline-offset") == "2px"
@@ -336,7 +346,7 @@ EXPECTED_ASSET_HASHES = {
 SVG_FILES = sorted((ROOT / "assets/img").glob("**/*.svg"))
 
 
-def test_font_and_svg_hashes_are_pinned() -> None:
+def test_r12_r19_font_and_svg_hashes_are_pinned() -> None:
     """R12, R19: fonts, logo SVGs and blog SVGs match their pinned hashes."""
     present = {
         path.relative_to(ROOT).as_posix()
@@ -350,7 +360,7 @@ def test_font_and_svg_hashes_are_pinned() -> None:
 
 
 @pytest.mark.parametrize("path", SVG_FILES, ids=lambda path: path.name)
-def test_svg_has_no_active_content(path: Path) -> None:
+def test_r12_r15_r19_svg_has_no_active_content(path: Path) -> None:
     """R12, R15, R19: the logo and blog SVGs carry no script, event handler or foreignObject."""
     text = path.read_text(encoding="utf-8")
     assert not re.search(r"<script", text, re.IGNORECASE)
@@ -362,7 +372,7 @@ def test_svg_has_no_active_content(path: Path) -> None:
         )
 
 
-def test_font_faces_resolve_and_have_licenses() -> None:
+def test_r12_font_faces_resolve_and_have_licenses() -> None:
     """R12: fonts are self-hosted with their OFL licences."""
     css_dir = ROOT / "assets/css"
     css = (css_dir / "site.css").read_text(encoding="utf-8")
@@ -402,7 +412,7 @@ def rule_declarations(css: str, selector: str) -> dict[str, str]:
     return declarations_from_block(css_block(css[match.start() :], selector))
 
 
-def test_logo_variants_switch_in_both_dark_theme_paths() -> None:
+def test_r12_r13_logo_variants_switch_in_both_dark_theme_paths() -> None:
     """R12, R13: the logo variant follows the theme."""
     css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
     assert rule_declarations(css, ".theme-dark").get("display") == "none"
@@ -424,7 +434,7 @@ def test_logo_variants_switch_in_both_dark_theme_paths() -> None:
 
 # --- Approved site copy ---------------------------------------------------------------------
 # The resume lines below are copied from the approved content file. They cover every figure,
-# so a later edit that changes a number fails test_resume_keeps_the_approved_lines.
+# so a later edit that changes a number fails test_r7_r11_resume_keeps_the_approved_lines.
 
 
 class TextParser(HTMLParser):
@@ -679,7 +689,7 @@ class CardParser(HTMLParser):
             self._badge += data
 
 
-def test_no_todo_placeholders_in_published_pages() -> None:
+def test_r11_no_todo_placeholders_in_published_pages() -> None:
     """R11: no content placeholder appears on a published page."""
     assert HTML_FILES
     for path in HTML_FILES:
@@ -691,7 +701,7 @@ def test_every_page_footer_shows_2026() -> None:
         assert "Site text © 2026 Dusten Harrison, all rights reserved." in visible_text(path)
 
 
-def test_banned_strings_are_in_no_page() -> None:
+def test_r10_banned_strings_are_in_no_page() -> None:
     """R10: no avoid-list phrase appears on any page."""
     for path in HTML_FILES:
         text = path.read_text(encoding="utf-8").lower()
@@ -699,14 +709,14 @@ def test_banned_strings_are_in_no_page() -> None:
             assert banned.lower() not in text, f"{path.name}: contains {banned!r}"
 
 
-def test_resume_keeps_the_approved_lines() -> None:
+def test_r7_r11_resume_keeps_the_approved_lines() -> None:
     """R7, R11: every resume claim, figure and date matches the approved content."""
     text = visible_text(ROOT / "resume.html")
     for line in RESUME_LINES:
         assert normalize(line) in text, f"resume.html is missing: {line}"
 
 
-def test_resume_has_the_sections_in_order_and_no_education() -> None:
+def test_r7_resume_has_the_sections_in_order_and_no_education() -> None:
     """R7: the resume has the approved sections in order."""
     html = (ROOT / "resume.html").read_text(encoding="utf-8")
     headings = re.findall(r"<h2[^>]*>(.*?)</h2>", html)
@@ -714,7 +724,7 @@ def test_resume_has_the_sections_in_order_and_no_education() -> None:
     assert "Last updated: 14 Nov 2026" in visible_text(ROOT / "resume.html")
 
 
-def test_earlier_career_has_no_four_digit_year() -> None:
+def test_r7_earlier_career_has_no_four_digit_year() -> None:
     html = (ROOT / "resume.html").read_text(encoding="utf-8")
     start = html.index("<h3>Earlier career</h3>")
     section = re.sub(r"<[^>]+>", " ", html[start : html.index("</div>", start)])
@@ -722,7 +732,7 @@ def test_earlier_career_has_no_four_digit_year() -> None:
     assert not re.search(r"\b\d{4}\b", section)
 
 
-def test_every_details_has_a_summary_and_is_closed_by_default() -> None:
+def test_r7_r14_every_details_has_a_summary_and_is_closed_by_default() -> None:
     """R7, R14: resume details sections are closed by default and have a summary."""
     total = 0
     for path in HTML_FILES:
@@ -734,7 +744,7 @@ def test_every_details_has_a_summary_and_is_closed_by_default() -> None:
     assert total == 5
 
 
-def test_social_links_point_exactly_at_the_profiles() -> None:
+def test_r9_r11_social_links_point_exactly_at_the_profiles() -> None:
     """R9, R11: LinkedIn and X links match the approved addresses.
 
     About and resume link to both.
@@ -752,7 +762,7 @@ def test_social_links_point_exactly_at_the_profiles() -> None:
         assert X_PROFILE in hrefs, name
 
 
-def test_every_page_links_to_the_blog_the_organization_and_linkedin() -> None:
+def test_r9_every_page_links_to_the_blog_the_organization_and_linkedin() -> None:
     """R9: every page, built blog pages included, links to /blog/, the GitHub organization
     and LinkedIn."""
     assert any(page_id(path).startswith("blog/") for path in HTML_FILES)
@@ -782,16 +792,71 @@ def test_external_links_use_noopener_noreferrer() -> None:
                 assert attrs.get("rel") == "noopener noreferrer", f"{path.name}: {href}"
 
 
-def test_index_cards_are_in_order_with_the_approved_links() -> None:
+def test_r4_r5_index_cards_are_in_order_with_the_approved_links() -> None:
     """R4, R5: one card per project, in order, with its approved links."""
     parser = CardParser()
     parser.feed((ROOT / "index.html").read_text(encoding="utf-8"))
     assert parser.cards == list(EXPECTED_CARDS)
 
 
-def test_index_and_about_keep_the_approved_text() -> None:
+def test_r4_r6_index_and_about_keep_the_approved_text() -> None:
     """R4, R6: the home and About text match the approved content."""
     for name, lines in (("index.html", INDEX_LINES), ("about.html", ABOUT_LINES)):
         text = visible_text(ROOT / name)
         for line in lines:
             assert normalize(line) in text, f"{name}: missing {line}"
+
+
+class ScriptTags(HTMLParser):
+    """Every <script> start tag with its attributes and whether it sits inside <head>.
+    HTMLParser lowercases tag and attribute names, so <SCRIPT> is found as well."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.scripts: list[tuple[dict[str, str | None], bool]] = []
+        self._in_head = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "head":
+            self._in_head = True
+        elif tag == "script":
+            self.scripts.append((dict(attrs), self._in_head))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "head":
+            self._in_head = False
+
+
+@pytest.mark.parametrize("path", HTML_FILES, ids=page_id)
+def test_r13_theme_script_is_the_only_script_and_blocks_in_the_head(path: Path) -> None:
+    """R13: the same-origin theme script is a plain <script src> in <head>, with no defer,
+    async or module type, so it sets the theme before first paint; it is the only script."""
+    parser = ScriptTags()
+    parser.feed(path.read_text(encoding="utf-8"))
+    assert len(parser.scripts) == 1, f"{page_id(path)}: {parser.scripts}"
+    attributes, in_head = parser.scripts[0]
+    # Exactly one attribute, src: any defer, async, type or other attribute fails.
+    assert attributes in (
+        {"src": "/assets/js/theme.js"},
+        {"src": "assets/js/theme.js"},
+    ), f"{page_id(path)}: {attributes}"
+    assert in_head, f"{page_id(path)}: the script is outside <head>"
+
+
+def test_r13_theme_script_applies_the_theme_at_load_and_guards_storage() -> None:
+    """R13: theme.js applies the stored choice before DOMContentLoaded, and every
+    localStorage access sits inside a try block that has a catch."""
+    js = re.sub(r"//[^\n]*", "", (ROOT / "assets/js/theme.js").read_text(encoding="utf-8"))
+    assert js.index("applyTheme(selected);") < js.index("DOMContentLoaded")
+    spans = []
+    for match in re.finditer(r"\btry\s*\{", js):
+        depth, cursor = 1, match.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(js[cursor], 0)
+            cursor += 1
+        assert re.match(r"\s*catch\b", js[cursor:]), "a try block without a catch"
+        spans.append((match.start(), cursor))
+    accesses = [m.start() for m in re.finditer(r"\blocalStorage\b", js)]
+    assert len(accesses) >= 2, "theme.js no longer reads and writes the stored choice"
+    for access in accesses:
+        assert any(start < access < end for start, end in spans), "localStorage outside try"

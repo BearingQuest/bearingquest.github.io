@@ -18,13 +18,17 @@ npm; Python tools come from `uv.lock`.
 - `assets/js/theme.js` - the only script (theme switch)
 - `assets/img/` - images, including the Bearing Quest mark and lockup SVGs
 - `tests/test_site.py` - pytest checks for the site, run over the built site (`tests/_site.py`
-  builds it once per session); `tests/test_blog.py` checks the blog (R17-R21)
+  builds it once per session); `tests/test_blog.py` checks the blog and the two posts migrated
+  from Blogger (R17-R21, R24, R25)
 - `tests/test_design.py` - pytest checks that the CSS tokens, logos, screens and card edges
   match `docs/design.md` and `docs/design/`
 - `tests/test_pages_deploy.py` - pytest checks for `site-files.txt` and `pages.yml`
 - `tests/test_sbom.py`, `tests/test_smoke.py` - pytest checks for the build SBOM (R22) and the
   smoke script (R23; no network)
 - `tests/test_readme.py` - pytest checks for the README images and `docs/readme/`
+- `tests/test_requirements.py` - pytest checks that every requirement ID in `docs/PRD.md` has a
+  test named with it (`test_r15_...`, `test_r24_r25_...`) or a `docs/decisions.md` row saying it
+  isn't testable here, and that no test name cites an ID the PRD doesn't have (REPO-07)
 - `tests/test_hooks.py` - pytest checks for the pre-push hook and the Makefile
 - `tests/test_claude_settings.py` - pytest checks that `.claude/settings.json` keeps every
   deny, ask and sandbox rule (each `Bash(cmd *)` with its bare `Bash(cmd)`), excludes only `gh`
@@ -56,7 +60,9 @@ npm; Python tools come from `uv.lock`.
 - `.github/pull_request_template.md` - the pull request body: Summary, then
   Requirements
 - `docs/decisions.md` - one row per plan change, approved exception or new tool
-- `docs/PRD.md` - the numbered product requirements (R1-R23)
+- `docs/PRD.md` - the numbered product requirements (R1-R25)
+- `docs/blog-migration/` - the two migrated posts' original Blogger text (`<slug>-blogger.txt`)
+  and `changes.md`, every text change made to them (R24; not published)
 - `docs/design.md` - how the site uses the design system; UI work follows it
 - `docs/design/` - `tokens.json`, `site-layer.json`, logos, accepted screens and the
   reference stylesheet
@@ -128,7 +134,7 @@ artifact. Its `build` job runs on every pull request and push to `main`; its
 - Work on a branch. Never push to `main` and never merge.
 - When you open a pull request, fill in every section of
   `.github/pull_request_template.md`, in the same order, in the PR body. Cite PRD IDs
-  (R1-R23, from `docs/PRD.md`) in the template's Requirements line.
+  (R1-R25, from `docs/PRD.md`) in the template's Requirements line.
 
 ## Human gates: agents never do these
 

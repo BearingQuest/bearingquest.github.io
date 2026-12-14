@@ -1,10 +1,12 @@
-"""R17-R21: the blog index, the post pages, their images and the Atom feed.
+"""R17-R21, R24, R25: the blog index, the post pages, their images and the Atom feed, the
+two posts migrated from Blogger and the ban on Blogger hosts.
 
 Every check runs against the built site (tests/_site.py), so it sees what deploys.
 """
 
 from __future__ import annotations
 
+import datetime
 import importlib.util
 import re
 import tomllib
@@ -20,10 +22,19 @@ from defusedxml import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 POSTS_DIR = ROOT / "content/blog"
 IMAGES_DIR = ROOT / "assets/img/blog"
-BLOGGER_HOST = "dustenharrison.blogspot.com"
+MIGRATION_DIR = ROOT / "docs/blog-migration"
 FEED_PREFIX = "https://bearingquest.com/blog/"
 ATOM = "{http://www.w3.org/2005/Atom}"
 MAX_RASTER_BYTES = 400 * 1024
+# The posts first published on Blogger: slug, ISO date and the date as the page writes it.
+MIGRATED = {
+    "shifting-security-left": ("2026-10-28", "28 October 2026"),
+    "building-risk-trainer": ("2026-10-11", "11 October 2026"),
+}
+# Images made with an AI tool, besides every file named "hero"; each needs a caption naming it.
+AI_GENERATED_IMAGES = {"shift-left-six-stages.png", "separation-of-duties-workflow.jpg"}
+BANNED_MEDIA_TAGS = {"audio", "video", "iframe", "embed", "object"}
+BANNED_HOSTS = ("blogspot.com", "blogger.com", "googleusercontent.com")
 
 
 def read_post(path: Path) -> dict[str, str]:
@@ -110,7 +121,7 @@ def visible_text(path: Path) -> str:
     return re.sub(r"\s+", " ", "".join(text.parts))
 
 
-def test_blog_images_have_alt_text_and_same_origin_sources() -> None:
+def test_r19_blog_images_have_alt_text_and_same_origin_sources() -> None:
     """R19: every img on a blog page has non-empty alt and a src under /assets/img/."""
     pages = [blog_dir() / "index.html", *post_pages()]
     assert len(pages) >= 2
@@ -124,7 +135,7 @@ def test_blog_images_have_alt_text_and_same_origin_sources() -> None:
             assert (built_site() / src.lstrip("/")).is_file(), f"{page.name}: {src} is missing"
 
 
-def test_raster_images_are_small_jpeg_or_png_with_dimensions() -> None:
+def test_r19_raster_images_are_small_jpeg_or_png_with_dimensions() -> None:
     """R19: a raster image is a JPEG or PNG of 400 KB or less, with width and height set."""
     rasters = [p for p in IMAGES_DIR.iterdir() if p.suffix.lower() != ".svg"]
     assert rasters, "no raster image to check"
@@ -147,18 +158,21 @@ def test_raster_images_are_small_jpeg_or_png_with_dimensions() -> None:
     )
 
 
-def test_ai_generated_images_have_a_caption_naming_the_tool() -> None:
-    """R19: an image whose file name contains "hero" has a visible figcaption naming Gemini."""
-    seen = 0
+def test_r19_ai_generated_images_have_a_caption_naming_the_tool() -> None:
+    """R19: an image whose file name contains "hero", or that is listed in
+    AI_GENERATED_IMAGES, has a visible figcaption naming Gemini."""
+    seen = set()
     for page in post_pages():
         for attrs, caption in parse(page).images:
-            if "hero" in Path(attrs.get("src") or "").name.lower():
-                seen += 1
-                assert "gemini" in caption.lower(), f"{page.name}: hero image caption: {caption!r}"
-    assert seen
+            name = Path(attrs.get("src") or "").name
+            if "hero" in name.lower() or name in AI_GENERATED_IMAGES:
+                seen.add(name)
+                assert "gemini" in caption.lower(), f"{page.name}: {name} caption: {caption!r}"
+    assert seen >= AI_GENERATED_IMAGES, "a listed AI-generated image is not on any post"
+    assert any("hero" in name for name in seen)
 
 
-def test_built_blog_has_only_the_index_the_posts_and_the_feed() -> None:
+def test_r20_built_blog_has_only_the_index_the_posts_and_the_feed() -> None:
     """R20: no author, category, tag, archive or other output."""
     expected = {"index.html", "feed.xml", *(f"{post['slug']}.html" for post in posts())}
     found = {path.relative_to(blog_dir()).as_posix() for path in blog_dir().rglob("*")}
@@ -194,7 +208,7 @@ PAGE_SPECIFIC = (
 )
 
 
-def test_blog_pages_match_about_in_head_navigation_and_footer() -> None:
+def test_r20_blog_pages_match_about_in_head_navigation_and_footer() -> None:
     """R20: same CSP, head, skip link, header, navigation and footer as about.html, apart
     from aria-current, the title, the description and the one feed link."""
     about = page_parts(built_site() / "about.html")
@@ -220,7 +234,7 @@ def test_blog_pages_match_about_in_head_navigation_and_footer() -> None:
         assert re.search(r'<a href="/blog/" aria-current="page">Blog</a>', raw), page.name
 
 
-def test_uv_lock_and_pyproject_pin_pelican_4_12_0() -> None:
+def test_r20_uv_lock_and_pyproject_pin_pelican_4_12_0() -> None:
     """R20: Pelican is pinned in pyproject.toml and locked at 4.12.0 in uv.lock."""
     lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
     versions = {pkg["name"]: pkg["version"] for pkg in lock["package"]}
@@ -230,7 +244,7 @@ def test_uv_lock_and_pyproject_pin_pelican_4_12_0() -> None:
     assert "site" in project["tool"]["uv"]["default-groups"]
 
 
-def test_uv_lock_keeps_pygments_at_2_20_or_newer() -> None:
+def test_r20_uv_lock_keeps_pygments_at_2_20_or_newer() -> None:
     """R20: pygments is locked at 2.20.0 or newer, which fixes PYSEC-2026-2987 (CVE-2026-4539,
     a ReDoS in the ADL lexer). Pelican 4.12.0 caps pygments below 2.20, so pyproject.toml's
     [tool.uv] override-dependencies must stay until a Pelican release lifts the cap."""
@@ -243,7 +257,7 @@ def test_uv_lock_keeps_pygments_at_2_20_or_newer() -> None:
     assert "pygments>=2.20.0" in overrides, "the pygments override is gone from pyproject.toml"
 
 
-def test_pyproject_keeps_the_uv_dependency_cooldown() -> None:
+def test_r20_pyproject_keeps_the_uv_dependency_cooldown() -> None:
     """R20: [tool.uv] keeps exclude-newer = "7 days" (Semgrep rule
     package_managers.uv.uv-missing-dependency-cooldown) as its first key, with no opening
     square bracket on any line before it: the rule reads the table as text only up to the
@@ -264,56 +278,71 @@ def test_pyproject_keeps_the_uv_dependency_cooldown() -> None:
     assert lock["options"]["exclude-newer-span"] == "P7D"
 
 
-def test_index_lists_every_post_newest_first_and_every_page_is_listed() -> None:
-    """R17: each post is on the index with title, date and summary, newest first, and
-    each built post page is listed; the Blogger posts follow."""
+def test_r17_index_lists_every_post_newest_first_and_every_page_is_listed() -> None:
+    """R17: each post, the migrated ones included, is on the index with title, date and
+    summary, newest first, and each built post page is listed; nothing follows the list
+    (no Blogger list) and the only external links are the footer's two profiles."""
     index = blog_dir() / "index.html"
     html = index.read_text(encoding="utf-8")
     listed = re.findall(r'<h3><a href="/blog/([^"]+)">', html)
     ordered = sorted(posts(), key=lambda post: post["date"], reverse=True)
     assert listed == [f"{post['slug']}.html" for post in ordered]
     assert sorted(listed) == [page.name for page in post_pages()]
+    assert {f"{slug}.html" for slug in MIGRATED} <= set(listed)
     text = visible_text(index)
     for post in ordered:
         assert post["title"] in text
         assert post["summary"] in text
         assert re.search(rf'<time datetime="{post["date"]}"', html)
-    assert html.index("Earlier posts (on Blogger)") > html.rindex("<h3>")
-    # Parsed, not substring-matched: a Blogger link is https and on exactly this host, and
-    # no other external link may appear on the index besides the footer's two profiles.
+    assert "Earlier posts" not in text
+    # Parsed, not substring-matched: the index's only external links are the footer profiles.
     external = [
         urlsplit(href)
         for href in re.findall(r'href="([^"]+)"', html)
         if urlsplit(href).scheme or urlsplit(href).netloc
     ]
     profiles = {"https://github.com/BearingQuest", "https://www.linkedin.com/in/dustenharrison"}
-    other = [url for url in external if url.geturl() not in profiles]
-    assert len(other) == 2, [url.geturl() for url in other]
-    for url in other:
-        assert url.scheme == "https", url.geturl()
-        assert url.hostname == BLOGGER_HOST, url.geturl()
+    other = [url.geturl() for url in external if url.geturl() not in profiles]
+    assert other == []
+
+
+def inline_text(item: str) -> str:
+    """One block's words: inline HTML tags, link targets, emphasis marks and code-span
+    backticks removed."""
+    item = re.sub(r"<[^>]+>", "", item)
+    item = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", item)
+    # Emphasis marks go; a * inside an inline code span is text and stays.
+    spans = re.split(r"(`[^`]*`)", item)
+    item = "".join(
+        span.strip("`") if span.startswith("`") else span.replace("*", "") for span in spans
+    )
+    return re.sub(r"\s+", " ", item)
+
+
+def is_table_rule(line: str) -> bool:
+    return bool(re.fullmatch(r"\s*\|[\s:|-]+\|?\s*", line)) and "-" in line
 
 
 def paragraphs(body: str) -> list[str]:
-    """The text blocks of a post body: paragraphs and list items, inline markup removed."""
+    """The text blocks of a post body: paragraphs, list items and table cells, inline markup
+    removed."""
     blocks = []
     for block in re.split(r"\n\s*\n", body):
         block = block.strip()
         if not block or block.startswith(("#", "<")):
             continue
+        if block.startswith("|"):
+            for row in block.splitlines():
+                if not is_table_rule(row):
+                    blocks.extend(inline_text(cell.strip()) for cell in row.strip("| ").split("|"))
+            continue
         for item in re.split(r"\n(?=- |\d+\. )", block):
             item = re.sub(r"^(?:- |\d+\. )", "", item.strip())
-            item = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", item)
-            # Emphasis marks go; a * inside an inline code span is text and stays.
-            spans = re.split(r"(`[^`]*`)", item)
-            item = "".join(
-                span.strip("`") if span.startswith("`") else span.replace("*", "") for span in spans
-            )
-            blocks.append(re.sub(r"\s+", " ", item))
+            blocks.append(inline_text(item))
     return blocks
 
 
-def test_every_paragraph_of_each_post_is_in_its_built_page() -> None:
+def test_r18_every_paragraph_of_each_post_is_in_its_built_page() -> None:
     """R18: the built post page shows each paragraph of the approved Markdown."""
     for post in posts():
         text = visible_text(blog_dir() / f"{post['slug']}.html")
@@ -324,7 +353,17 @@ def test_every_paragraph_of_each_post_is_in_its_built_page() -> None:
         assert re.sub(r"\s+", " ", post["title"]) in text
 
 
-def test_feed_is_atom_with_absolute_blog_links() -> None:
+def test_r18_every_post_page_shows_its_publication_date() -> None:
+    """R18: each built post page shows the date from its front matter in a <time> element,
+    written as d Month yyyy."""
+    for post in posts():
+        when = datetime.date.fromisoformat(post["date"])
+        shown = f"{when.day} {when:%B} {when.year}"
+        html = (blog_dir() / f"{post['slug']}.html").read_text(encoding="utf-8")
+        assert f'<time datetime="{post["date"]}">{shown}</time>' in html, post["slug"]
+
+
+def test_r21_feed_is_atom_with_absolute_blog_links() -> None:
     """R21: feed.xml is Atom, parsed with defusedxml (no entity expansion), and every link
     starts with https://bearingquest.com/blog/."""
     root = ElementTree.fromstring((blog_dir() / "feed.xml").read_bytes())
@@ -378,7 +417,7 @@ def structure(path: Path) -> list[dict[str, object]]:
     return parser.found
 
 
-def test_post_headings_and_figures_are_inside_the_post_element() -> None:
+def test_r17_post_headings_and_figures_are_inside_the_post_element() -> None:
     """R17: on each built post page the one h1, every h2 and every figure sit inside the
     element with class "post", so the .post rules in site.css apply to them."""
     for page in post_pages():
@@ -389,7 +428,7 @@ def test_post_headings_and_figures_are_inside_the_post_element() -> None:
             assert item["in_post"], f"{page.name}: {item['tag']} is outside .post"
 
 
-def test_post_hero_figure_has_the_hero_class_and_keeps_its_dimensions() -> None:
+def test_r19_post_hero_figure_has_the_hero_class_and_keeps_its_dimensions() -> None:
     """R19: the figure holding a hero image has class post-hero (the banner-strip rule),
     and its img keeps numeric width and height attributes."""
     seen = 0
@@ -404,7 +443,7 @@ def test_post_hero_figure_has_the_hero_class_and_keeps_its_dimensions() -> None:
     assert seen
 
 
-def test_feed_entries_carry_the_summary_and_no_full_content() -> None:
+def test_r21_feed_entries_carry_the_summary_and_no_full_content() -> None:
     """R21: every Atom entry has title, link, id, dates, author and a non-empty summary,
     and no content element, so images and markup stay out of feed readers."""
     root = ElementTree.fromstring((blog_dir() / "feed.xml").read_bytes())
@@ -420,7 +459,7 @@ def test_feed_entries_carry_the_summary_and_no_full_content() -> None:
         assert entry.find(f"{ATOM}content") is None
 
 
-def test_post_titles_are_plain_text() -> None:
+def test_r21_post_titles_are_plain_text() -> None:
     """R21: no post title has a tag, an entity or repeated whitespace, so the feed can use the
     title as is, which is what Markup(title).striptags() would return (Semgrep alert 11)."""
     for post in posts():
@@ -437,7 +476,7 @@ def load_atom_summary() -> None:
     spec.loader.exec_module(importlib.util.module_from_spec(spec))
 
 
-def test_atom_summary_plugin_refuses_any_other_pelican_version(
+def test_r21_atom_summary_plugin_refuses_any_other_pelican_version(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """R21: plugins/atom_summary.py copies a Pelican 4.12.0 method, so importing it under
@@ -446,3 +485,144 @@ def test_atom_summary_plugin_refuses_any_other_pelican_version(
     monkeypatch.setattr(pelican, "__version__", "4.12.1")
     with pytest.raises(RuntimeError, match=r"4\.12\.0.*4\.12\.1"):
         load_atom_summary()
+
+
+def markdown_text(body: str) -> str:
+    """The words of a post body in reading order, as one line: raw HTML tags, heading marks,
+    list bullets, table rules and pipes, emphasis marks, code-span backticks and link targets
+    removed."""
+    lines = []
+    for line in re.sub(r"<[^>]+>", "", body).splitlines():
+        if is_table_rule(line):
+            continue
+        line = re.sub(r"^\s*(?:#+ |- |\d+\. )", "", line)
+        cells = line.strip("| ").split("|") if line.lstrip().startswith("|") else [line]
+        lines.extend(inline_text(cell.strip()) for cell in cells)
+    return re.sub(r"\s+", " ", " ".join(lines)).strip()
+
+
+def blogger_text(slug: str) -> list[str]:
+    """The post's original text, one block per line, as extracted from the Blogger export."""
+    path = MIGRATION_DIR / f"{slug}-blogger.txt"
+    return [
+        re.sub(r"\s+", " ", line).strip()
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def change_rows(slug: str) -> list[tuple[str, str]]:
+    """The (before, after) pairs listed for a post in the first table of changes.md. The
+    second table, under its own heading, lists titles and link targets, which aren't body
+    text."""
+    text = (MIGRATION_DIR / "changes.md").read_text(encoding="utf-8").split("\n## ")[0]
+    rows = []
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 4 and cells[0] == slug:
+            rows.append((cells[1], cells[2]))
+    return rows
+
+
+def test_r24_every_original_paragraph_is_in_the_post_or_listed_in_changes() -> None:
+    """R24: each line of <slug>-blogger.txt is in the post's Markdown, or becomes so when the
+    before-to-after rows of changes.md for that post are applied to it (an empty result is a
+    removal); every before is in the original and every after is in the post."""
+    by_slug = {post["slug"]: post for post in posts()}
+    for slug in MIGRATED:
+        text = markdown_text(by_slug[slug]["body"])
+        original = blogger_text(slug)
+        rows = change_rows(slug)
+        assert len(original) > 50 and rows, slug
+        for line in original:
+            fixed = line
+            for before, after in rows:
+                if before:
+                    fixed = fixed.replace(before, after)
+            fixed = re.sub(r"\s+", " ", fixed).strip()
+            assert not fixed or fixed in text, (
+                f"{slug}: changed or missing, not in changes.md: {line[:80]}"
+            )
+        for before, after in rows:
+            assert not before or any(before in line for line in original), f"{slug}: {before[:60]}"
+            assert not after or after in text, f"{slug}: {after[:60]}"
+
+
+def test_r24_migrated_posts_show_their_original_date_and_the_blogger_line() -> None:
+    """R24: each migrated post's page shows its original Blogger date, and the line
+    "Originally published on Blogger on <date>" comes after it."""
+    by_slug = {post["slug"]: post for post in posts()}
+    for slug, (iso, human) in MIGRATED.items():
+        assert by_slug[slug]["date"] == iso
+        html = (blog_dir() / f"{slug}.html").read_text(encoding="utf-8")
+        date = re.search(rf'<time datetime="{iso}">{human}</time>', html)
+        line = re.search(
+            rf"Originally published on Blogger on {human}",
+            visible_text(blog_dir() / f"{slug}.html"),
+        )
+        assert date and line, slug
+        assert html.index(date.group(0)) < html.index(f"Originally published on Blogger on {human}")
+
+
+def test_r24_no_post_has_audio_video_or_embedded_content() -> None:
+    """R24: no built post has an <audio>, <video>, <iframe>, <embed> or <object> (the tag
+    Blogger used for its player)."""
+    assert post_pages()
+    for page in post_pages():
+        found = {tag for tag, _ in parse(page).tags} & BANNED_MEDIA_TAGS
+        assert not found, f"{page.name}: {sorted(found)}"
+
+
+class Targets(HTMLParser):
+    """Every href, src and srcset URL in a piece of HTML."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.urls: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for name, value in attrs:
+            if not value:
+                continue
+            if name in {"href", "src"}:
+                self.urls.append(value)
+            elif name == "srcset":
+                self.urls.extend(part.split()[0] for part in value.split(",") if part.strip())
+
+
+def page_targets(path: Path) -> list[str]:
+    parser = Targets()
+    parser.feed(path.read_text(encoding="utf-8"))
+    return parser.urls
+
+
+def feed_targets(path: Path) -> list[str]:
+    """The Atom links, plus the URLs in any HTML an entry carries as escaped text."""
+    urls = []
+    for element in ElementTree.fromstring(path.read_bytes()).iter():
+        if element.tag == f"{ATOM}link":
+            urls.append(element.get("href", ""))
+        elif element.text and "<" in element.text:
+            parser = Targets()
+            parser.feed(element.text)
+            urls.extend(parser.urls)
+    return urls
+
+
+def is_banned_host(url: str) -> bool:
+    host = (urlsplit(url.strip()).hostname or "").lower()
+    return any(host == banned or host.endswith(f".{banned}") for banned in BANNED_HOSTS)
+
+
+def test_r25_no_page_post_or_feed_links_to_or_loads_from_blogger_hosts() -> None:
+    """R25: every href and src in every built page, post and the feed has a host that is not,
+    and does not end with, blogspot.com, blogger.com or googleusercontent.com."""
+    targets = {
+        page.relative_to(built_site()).as_posix(): page_targets(page)
+        for page in sorted(built_site().rglob("*.html"))
+    }
+    targets["blog/feed.xml"] = feed_targets(blog_dir() / "feed.xml")
+    assert sum(len(urls) for urls in targets.values()) > 50
+    for name, urls in targets.items():
+        banned = [url for url in urls if is_banned_host(url)]
+        assert not banned, f"{name}: {banned}"
