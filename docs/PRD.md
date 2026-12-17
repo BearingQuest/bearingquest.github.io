@@ -75,9 +75,9 @@ Redirects, "moved" notices or canonical links for the old Blogger addresses: Dus
 
 | Asset | Threat | Control |
 |---|---|---|
-| bearingquest.com | Subdomain or domain takeover after a repo or Pages change | Org-level domain verification (TXT kept); no wildcard records; DNS-only records for GitHub; Pages kept off in other BearingQuest repos unless Dusten turns it on (not yet confirmed repo by repo) |
+| bearingquest.com | Subdomain or domain takeover after a repo or Pages change | Org-level domain verification (TXT kept); no wildcard records; DNS-only records for GitHub; Pages kept off in other BearingQuest repos unless Dusten turns it on (confirmed off in every other repo, 16 Dec 2026) |
 | bearingquest.com | Certificate issued by an unexpected CA | CAA `0 issue "letsencrypt.org"` (added 14 Nov 2026) |
-| bearingquest.com | Registrar or Cloudflare account takeover, DNS hijack | 2FA on both accounts, registrar lock and DNSSEC: recommended, not yet confirmed (open question 1) |
+| bearingquest.com | Registrar or Cloudflare account takeover, DNS hijack | One Cloudflare account is both registrar and DNS host; 2FA, registrar lock and DNSSEC are on (confirmed 15 Dec 2026) |
 | Domain reputation | Email spoofing as @bearingquest.com | Mail is hosted by iCloud: its SPF, DKIM and DMARC (`p=quarantine`) records stay |
 | Site content | Defacement through a malicious or mistaken commit | R16; agent permission rules in `.claude/settings.json`; Claude apps limited to selected repos |
 | Site content | Repo files exposed on the site | R2 |
@@ -86,7 +86,7 @@ Redirects, "moved" notices or canonical links for the old Blogger addresses: Dus
 | Career credibility | Overstated claims on the About, resume or project pages | R6, R7, R10, R11, R18; the career record wins any conflict |
 | Career credibility | A migrated post rewritten to say something it didn't say when published | R24: text as published, every change listed in the pull request |
 | Site build | A compromised Pelican or dependency release | R20 pins with hashes in uv.lock; pip-audit and Dependabot review; the R22 SBOM; only generated HTML ships, no third-party code |
-| Availability | The domain, DNS or certificate lapses between deploys | R23's daily check; registrar lock and 2FA (open question 1) |
+| Availability | The domain, DNS or certificate lapses between deploys | R23's daily check; auto-renew, registrar lock and 2FA on (confirmed 15 Dec 2026) |
 
 Limitation: GitHub Pages can't set custom response headers, so the CSP is a `<meta>` tag; it can't set `frame-ancestors`, and there is no HSTS preload control. Adding headers would need the Cloudflare proxy, which conflicts with GitHub's certificate renewal. Accepted for v1.
 
@@ -118,5 +118,5 @@ Everything in the repo is public, including its history. The resume and About te
 
 ## 9. Open questions
 
-1. Which registrar holds the domain; are 2FA, registrar lock and DNSSEC on; is Pages off in every other BearingQuest repo? (Threat model.)
+1. ~~Registrar, 2FA, registrar lock, DNSSEC, and Pages in the other BearingQuest repos.~~ Resolved 16 Dec 2026: section 4.
 2. ~~Blog migration approach (v1.2).~~ Resolved 9 Dec 2026: R24, R25 and §3.

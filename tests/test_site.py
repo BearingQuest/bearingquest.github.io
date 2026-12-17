@@ -312,6 +312,9 @@ EXPECTED_ASSET_HASHES = {
     "assets/img/blog/change-loop.svg": (
         "ecebb210e88817eed4e626d0fd3b36cb456143739ad544d63eba8ed114ae5b78"
     ),
+    "assets/img/blog/domain-two-jobs.svg": (
+        "01bfc6a0535e2e12ee7875d43b3bc17652df4c8ebff2eae2a647c12aaaf4e8cc"
+    ),
     "assets/img/blog/failing-controls.svg": (
         "024bb329377190384fa21f416ad868e3213a3c2ffa0763036046b971bda4ea8d"
     ),
@@ -326,6 +329,9 @@ EXPECTED_ASSET_HASHES = {
     ),
     "assets/img/blog/rollout-timeline.svg": (
         "3f163253e66a7c8dc4d014fa0efecb7fd1ea0abfc97dbc2b77a6e6b8dbcbb3db"
+    ),
+    "assets/img/blog/site-change-path.svg": (
+        "384f5ad33cd76a84abfbc753ffa1f6780687d31bf12f173ecdf535f77f315f9b"
     ),
     "assets/img/blog/who-checks.svg": (
         "448f1b62699d6d6d0e08ecc1e250ebd714a49712ff12088b81780b07b644cac9"
