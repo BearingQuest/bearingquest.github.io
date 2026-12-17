@@ -35,10 +35,10 @@ TARGETS = (
     Target("https://bearingquest.com/", title="Projects | Bearing Quest"),
     Target("https://bearingquest.com/blog/", title="Blog | Bearing Quest"),
     Target(
-        "https://bearingquest.com/blog/questcast-to-pypi.html",
+        "https://bearingquest.com/blog/standing-up-bearingquest-com.html",
         title=(
-            "A small tool with a full supply chain: provenance, approvals and one human "
-            "click | Bearing Quest"
+            "A website for the price of its domain: what GitHub and iCloud cover, and what "
+            "they leave to you | Bearing Quest"
         ),
     ),
     Target("https://bearingquest.com/blog/feed.xml", content_type="xml"),

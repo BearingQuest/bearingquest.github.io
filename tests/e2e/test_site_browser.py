@@ -17,6 +17,7 @@ PAGES = [
     ("/blog/", 200),
     ("/blog/baseline-rollout.html", 200),
     ("/blog/questcast-to-pypi.html", 200),
+    ("/blog/standing-up-bearingquest-com.html", 200),
     ("/blog/shifting-security-left.html", 200),
     ("/blog/building-risk-trainer.html", 200),
     ("/a/b/c", 404),
