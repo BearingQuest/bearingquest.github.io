@@ -19,7 +19,7 @@ The build took roughly seven hours of my own hands-on time. It changed how I thi
 
 In security operations, the hardest challenge is rarely discovering vulnerabilities—it is deciding what to do when there are five critical findings and the capacity to fix only two.
 
-Too many teams treat CVSS severity as equivalent to risk—patching whatever has the highest score rather than evaluating actual likelihood, threat exposure, and business impact. I designed <a href="https://d13b88u8g6wpqx.cloudfront.net/" rel="noopener noreferrer">Risk Trainer</a> to drop learners into realistic scenarios where they must assign core CISSP Domain 1 treatments (Avoid, Mitigate, Transfer, or Accept) under strict resource limits.
+Too many teams treat CVSS severity as equivalent to risk—patching whatever has the highest score rather than evaluating actual likelihood, threat exposure, and business impact. I designed <a href="https://risktrainer.bearingquest.com/" rel="noopener noreferrer">Risk Trainer</a> to drop learners into realistic scenarios where they must assign core CISSP Domain 1 treatments (Avoid, Mitigate, Transfer, or Accept) under strict resource limits.
 
 It reinforces governance: if a user chooses to accept a risk, they must select the correct business authority. Security advises on risk, but only the business asset owner or executive leadership can formally accept it.
 
@@ -64,9 +64,9 @@ While v1 is live and running, this project opened up several areas I am continui
 
 ## Resources & Presentation
 
-- **Live Application:** Test your risk triage skills in the interactive, zero-login app at <a href="https://d13b88u8g6wpqx.cloudfront.net/" rel="noopener noreferrer">Risk Trainer</a>
-- **Source Code & Architecture Logs:** Browse the Terraform manifests, test suites, and decisions log on <a href="https://github.com/dustenatx/risk-trainer" rel="noopener noreferrer">GitHub</a>
-- **Companion Slide Deck:** View or download the 15-slide breakdown covering multi-vendor workflows, human gates, and technical guardrails: <a href="https://github.com/dustenatx/risk-trainer/blob/main/docs/Governing%20AI%20Agents%20in%20Production.pdf" rel="noopener noreferrer">Governing AI Agents in Production (PDF)</a>
+- **Live Application:** Test your risk triage skills in the interactive, zero-login app at <a href="https://risktrainer.bearingquest.com/" rel="noopener noreferrer">Risk Trainer</a>
+- **Source Code & Architecture Logs:** Browse the Terraform manifests, test suites, and decisions log on <a href="https://github.com/BearingQuest/risk-trainer" rel="noopener noreferrer">GitHub</a>
+- **Companion Slide Deck:** View or download the 15-slide breakdown covering multi-vendor workflows, human gates, and technical guardrails: <a href="https://github.com/BearingQuest/risk-trainer/blob/main/docs/Governing%20AI%20Agents%20in%20Production.pdf" rel="noopener noreferrer">Governing AI Agents in Production (PDF)</a>
 
 ## AI Tooling & Production Credits
 

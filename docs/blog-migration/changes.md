@@ -23,6 +23,7 @@ wrapper; external links carry `rel="noopener noreferrer"` (a site rule); the ima
 | building-risk-trainer | Figure 1: The multi-vendor AI workflow and human governance pipeline used to build Risk Trainer. | Figure 1: The multi-vendor AI workflow and human governance pipeline used to build Risk Trainer. Image generated with Gemini Notebook. | Added caption naming the tool for an AI-generated image (R19). |
 | building-risk-trainer | jobsAI wrote | jobs AI wrote | Typo: the heading ran into the paragraph that follows; they are now a heading and a paragraph. |
 | building-risk-trainer | risk patching whatever | risk—patching whatever | Typo: a dash was missing (the post uses unspaced em dashes elsewhere); approved by Dusten, 13 Dec 2026. |
+| shifting-security-left | github.com/dustenatx | github.com/BearingQuest | Project's current address (PRD R24 as amended in v1.3; Dusten, 23 Dec 2026). The link text is the address. The old address still redirects. |
 
 ## Not in the body text
 
@@ -36,6 +37,11 @@ The title and the link targets aren't part of the extracted text, so the tests d
 | shifting-security-left | https://blogger.googleusercontent.com/img/b/…/s1344/shift-left-six-stages.png (link around the image) | none | The image is now a same-origin file; the link to Blogger's copy is dropped (R25). |
 | building-risk-trainer | https://blogger.googleusercontent.com/img/b/…/s2752/AI_Engineering_Separation_of_Duties.png (link around the image) | /assets/img/blog/separation-of-duties-workflow.jpg | The image still links to its full-size file, now the same-origin copy (R25). |
 | building-risk-trainer | https://github.com/dustenatx/risk-trainer/blob/main/docs/Governing_AI_Agents_in_Risk_Trainer.m4a | none | Link of the dropped audio bullet. |
+| building-risk-trainer | https://d13b88u8g6wpqx.cloudfront.net/ (intro paragraph, "Risk Trainer") | https://risktrainer.bearingquest.com/ | Project's current address (PRD R24 as amended in v1.3; Dusten, 23 Dec 2026). The old address still redirects. |
+| building-risk-trainer | https://d13b88u8g6wpqx.cloudfront.net/ (Resources, "Live Application") | https://risktrainer.bearingquest.com/ | Project's current address (PRD R24 as amended in v1.3; Dusten, 23 Dec 2026). The old address still redirects. |
+| building-risk-trainer | https://github.com/dustenatx/risk-trainer (Resources, "GitHub") | https://github.com/BearingQuest/risk-trainer | Project's current address (PRD R24 as amended in v1.3; Dusten, 23 Dec 2026). The old address still redirects. |
+| building-risk-trainer | https://github.com/dustenatx/risk-trainer/blob/main/docs/Governing%20AI%20Agents%20in%20Production.pdf | https://github.com/BearingQuest/risk-trainer/blob/main/docs/Governing%20AI%20Agents%20in%20Production.pdf | Project's current address (PRD R24 as amended in v1.3; Dusten, 23 Dec 2026). The old address still redirects. |
+| shifting-security-left | https://github.com/dustenatx (link target; the link text is in the first table) | https://github.com/BearingQuest | Project's current address (PRD R24 as amended in v1.3; Dusten, 23 Dec 2026). The old address still redirects. |
 
-Links to GitHub, Google Drive and the other sites are unchanged. The GitHub links to
-`dustenatx/risk-trainer` still work (GitHub redirects them to `BearingQuest/risk-trainer`).
+Links to Google Drive and the other sites are unchanged. Links to Risk Trainer and its repository
+point to their current addresses (PRD v1.3, 23 Dec 2026).

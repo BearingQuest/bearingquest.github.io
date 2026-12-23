@@ -1,6 +1,6 @@
-# Bearing Quest site: product requirements (v1.2)
+# Bearing Quest site: product requirements (v1.3)
 
-Version 1.2, 9 Dec 2026; v1.2 moves the two Blogger posts here (R24, R25) and edits R17, §3, §4, §8 and §9. Version 1.1, 19 Nov 2026; v1.1 adds the blog section (R17–R23) and edits R9, §3, §4, §8 and §9. Version 1.0, 14 Nov 2026. Replaces the design brief v0.1 (5 Nov 2026) kept in Dusten's Claude project. Written by Claude from the brief, the decisions in `docs/decisions.md` and the site as merged at d0853e5 (PR #16); approved by Dusten through the pull request that adds this file.
+Version 1.3, 23 Dec 2026; v1.3 lets migrated posts carry a project's current address (R24), adds R26 and updates the CAA row in §4. Version 1.2, 9 Dec 2026; v1.2 moves the two Blogger posts here (R24, R25) and edits R17, §3, §4, §8 and §9. Version 1.1, 19 Nov 2026; v1.1 adds the blog section (R17–R23) and edits R9, §3, §4, §8 and §9. Version 1.0, 14 Nov 2026. Replaces the design brief v0.1 (5 Nov 2026) kept in Dusten's Claude project. Written by Claude from the brief, the decisions in `docs/decisions.md` and the site as merged at d0853e5 (PR #16); approved by Dusten through the pull request that adds this file.
 
 Requirement IDs are stable: a later change edits a requirement in place and adds a `docs/decisions.md` row; a removed requirement keeps its ID, marked withdrawn. Pull requests cite these IDs in the template's Requirements line. The v0.1 brief's IDs map as shown in the last column.
 
@@ -64,8 +64,9 @@ EARS style: "The site shall …" for always-true rules, "When …, the site shal
 
 | ID | Requirement | Was |
 |---|---|---|
-| R24 | Each post first published on Blogger (October 2026: "Building Risk Trainer with an AI team" and "Shifting Security Left When the Developer Is an AI Agent") shall be published under R18 with its original Blogger publication date and, under the date, the line "Originally published on Blogger on <date>." Its text shall be as published, except fixes to typos, formatting and broken links, each listed in the pull request; names, figures and claims stay as they were at the time. It shall carry no audio or video (the Risk Trainer post's audio companion is dropped), and its images shall meet R19. | new in v1.2 |
+| R24 | Each post first published on Blogger (October 2026: "Building Risk Trainer with an AI team" and "Shifting Security Left When the Developer Is an AI Agent") shall be published under R18 with its original Blogger publication date and, under the date, the line "Originally published on Blogger on <date>." Its text shall be as published, except fixes to typos, formatting and broken links, and links updated to a project's current address, each listed in the pull request; names, figures and claims stay as they were at the time. It shall carry no audio or video (the Risk Trainer post's audio companion is dropped), and its images shall meet R19. | new in v1.2 |
 | R25 | No page, post or feed entry on the site shall link to or load anything from `blogspot.com`, `blogger.com` or `googleusercontent.com`. | new in v1.2 |
+| R26 | No page, post or feed entry on the site shall link to a retired project address: a `*.cloudfront.net` address for Risk Trainer, or a `github.com/dustenatx` repository or profile. Project links use the project's current address. | new in v1.3 |
 
 ## 3. Non-goals (v1.2)
 
@@ -76,7 +77,7 @@ Redirects, "moved" notices or canonical links for the old Blogger addresses: Dus
 | Asset | Threat | Control |
 |---|---|---|
 | bearingquest.com | Subdomain or domain takeover after a repo or Pages change | Org-level domain verification (TXT kept); no wildcard records; DNS-only records for GitHub; Pages kept off in other BearingQuest repos unless Dusten turns it on (confirmed off in every other repo, 16 Dec 2026) |
-| bearingquest.com | Certificate issued by an unexpected CA | CAA `0 issue "letsencrypt.org"` (added 14 Nov 2026) |
+| bearingquest.com | Certificate issued by an unexpected CA | CAA `0 issue "letsencrypt.org"` (added 14 Nov 2026) and `0 issue "amazon.com"` (added 22 Dec 2026, for the Risk Trainer subdomain's ACM certificate) |
 | bearingquest.com | Registrar or Cloudflare account takeover, DNS hijack | One Cloudflare account is both registrar and DNS host; 2FA, registrar lock and DNSSEC are on (confirmed 15 Dec 2026) |
 | Domain reputation | Email spoofing as @bearingquest.com | Mail is hosted by iCloud: its SPF, DKIM and DMARC (`p=quarantine`) records stay |
 | Site content | Defacement through a malicious or mistaken commit | R16; agent permission rules in `.claude/settings.json`; Claude apps limited to selected repos |
