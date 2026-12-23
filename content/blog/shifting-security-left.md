@@ -107,6 +107,6 @@ If I were advising a team adopting AI coding agents, I'd start with the required
 
 - **Companion slide deck:** <a href="https://drive.google.com/file/d/1F-Tzhry_VYiMc35R2P--K5vj3PxgWSGJ/view?usp=sharing" rel="noopener noreferrer">Shifting Security Left When the Developer Is an AI Agent (PDF, 10 slides)</a>
 - **Previous post:** [What Building a Production App with an AI "Team" Taught Me About the Future of Software](/blog/building-risk-trainer.html)
-- **Source code, workflows and decisions logs:** <a href="https://github.com/dustenatx" rel="noopener noreferrer">github.com/dustenatx</a>
+- **Source code, workflows and decisions logs:** <a href="https://github.com/BearingQuest" rel="noopener noreferrer">github.com/BearingQuest</a>
 
 **How this was made.** Claude Code generated the workflows, tests and configuration described here in plan-first mode, and I reviewed every plan and pull request and merged each change myself. Claude drafted this post from the repositories' decisions logs and project records, and checked each claim against the code. Gemini Notebook generated the companion slide deck from this post and a verified facts sheet, and Claude checked each slide against both. I reviewed and approved the final text.

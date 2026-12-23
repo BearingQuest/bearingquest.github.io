@@ -1,5 +1,6 @@
-"""R17-R21, R24, R25: the blog index, the post pages, their images and the Atom feed, the
-two posts migrated from Blogger and the ban on Blogger hosts.
+"""R17-R21, R24-R26: the blog index, the post pages, their images and the Atom feed, the
+two posts migrated from Blogger, the ban on Blogger hosts and the ban on retired project
+addresses.
 
 Every check runs against the built site (tests/_site.py), so it sees what deploys.
 """
@@ -626,3 +627,21 @@ def test_r25_no_page_post_or_feed_links_to_or_loads_from_blogger_hosts() -> None
     for name, urls in targets.items():
         banned = [url for url in urls if is_banned_host(url)]
         assert not banned, f"{name}: {banned}"
+
+
+RETIRED_ADDRESSES = ("cloudfront.net", "github.com/dustenatx")
+
+
+def test_r26_no_retired_project_addresses() -> None:
+    """R26: no built page, post or the feed contains a retired project address
+    (`cloudfront.net` or `github.com/dustenatx`), in a link target or in the text."""
+    files = {
+        page.relative_to(built_site()).as_posix(): page
+        for page in sorted(built_site().rglob("*.html"))
+    }
+    files["blog/feed.xml"] = blog_dir() / "feed.xml"
+    assert len(files) > 5
+    for name, path in files.items():
+        text = path.read_text(encoding="utf-8").lower()
+        found = [address for address in RETIRED_ADDRESSES if address in text]
+        assert not found, f"{name}: {found}"

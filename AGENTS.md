@@ -60,7 +60,7 @@ npm; Python tools come from `uv.lock`.
 - `.github/pull_request_template.md` - the pull request body: Summary, then
   Requirements
 - `docs/decisions.md` - one row per plan change, approved exception or new tool
-- `docs/PRD.md` - the numbered product requirements (R1-R25)
+- `docs/PRD.md` - the numbered product requirements (R1-R26)
 - `docs/blog-migration/` - the two migrated posts' original Blogger text (`<slug>-blogger.txt`)
   and `changes.md`, every text change made to them (R24; not published)
 - `docs/design.md` - how the site uses the design system; UI work follows it
@@ -134,7 +134,7 @@ artifact. Its `build` job runs on every pull request and push to `main`; its
 - Work on a branch. Never push to `main` and never merge.
 - When you open a pull request, fill in every section of
   `.github/pull_request_template.md`, in the same order, in the PR body. Cite PRD IDs
-  (R1-R25, from `docs/PRD.md`) in the template's Requirements line.
+  (R1-R26, from `docs/PRD.md`) in the template's Requirements line.
 
 ## Human gates: agents never do these
 
