@@ -309,6 +309,12 @@ EXPECTED_ASSET_HASHES = {
     "assets/img/blog/baseline-map.svg": (
         "60e72b17ab9b4e698bb26b2de17be4d4e68b46e6697381937d6fcf2804059089"
     ),
+    "assets/img/blog/career-record-access.svg": (
+        "0583437e2a8639254e74c9a75353a47b3c0f80d08159f47a167e9165e022d8c6"
+    ),
+    "assets/img/blog/career-record-timeline.svg": (
+        "dd7194fed42dbac1cd569f9c9fa2fc1fcfcb20a55c9e5ae2e7cae2c76a680b23"
+    ),
     "assets/img/blog/change-loop.svg": (
         "ecebb210e88817eed4e626d0fd3b36cb456143739ad544d63eba8ed114ae5b78"
     ),
@@ -604,7 +610,8 @@ RESUME_LINES = (
         "concept."
     ),
     (
-        ") \u2014 Specified and directed a content-curation tool with draft-only human "
+        ") \u2014 Specified and directed a content-curation CLI, published on PyPI "
+        "through Trusted Publishing after human approval, with draft-only human "
         "review, acceptance tests frozen in CI and drafted by a second AI vendor, and "
         "required secret, static, and dependency scans."
     ),
@@ -641,6 +648,8 @@ ABOUT_LINES = (
     "BearingQuest GitHub organization, and this site. It isn't a business.",
     "I'm Dusten Harrison, CISSP, an engineering leader with 20+ years across site "
     "reliability, platform engineering, cloud infrastructure, DevOps and cybersecurity.",
+    "I also mentor through ADPList and MentorCruise, and write about governing AI "
+    "coding agents on this site's blog.",
     "The best way to reach me is LinkedIn.",
 )
 REPOS = "https://github.com/BearingQuest/"
@@ -727,7 +736,7 @@ def test_r7_resume_has_the_sections_in_order_and_no_education() -> None:
     html = (ROOT / "resume.html").read_text(encoding="utf-8")
     headings = re.findall(r"<h2[^>]*>(.*?)</h2>", html)
     assert headings == ["Summary", "Experience", "Projects", "Certifications"]
-    assert "Last updated: 14 Nov 2026" in visible_text(ROOT / "resume.html")
+    assert "Last updated: 23 Dec 2026" in visible_text(ROOT / "resume.html")
 
 
 def test_r7_earlier_career_has_no_four_digit_year() -> None:

@@ -11,8 +11,10 @@ import urllib.error
 from email.message import Message
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import pytest
+from _site import built_site
 from test_workflows import ROOT
 
 SCRIPT = ROOT / "scripts/smoke.py"
@@ -124,6 +126,21 @@ def test_r23_parsing_checks_status_title_content_type_and_the_csp_tag() -> None:
     feed = smoke.Target("https://bearingquest.com/blog/feed.xml", content_type="xml")
     assert smoke.problems(feed, 200, "application/xml", "<feed/>") == []
     assert smoke.problems(feed, 200, "text/html", "<feed/>") == ["content type 'text/html'"]
+
+
+def test_r23_the_expected_titles_match_the_built_pages() -> None:
+    """The expected titles are compared with what the build writes, entities and all."""
+    titled = [t for t in smoke.TARGETS if t.title is not None]
+    assert len(titled) == 3
+    for target in titled:
+        path = urlsplit(target.url).path.lstrip("/")
+        if path == "" or path.endswith("/"):
+            path += "index.html"
+        body = (built_site() / path).read_text(encoding="utf-8")
+        assert smoke.problems(target, 200, "text/html", body) == [], target.url
+    apostrophe = smoke.Target("https://bearingquest.com/", title="Can't & won't")
+    escaped = PAGE.format(title="Can&#39;t &amp; won&#39;t")
+    assert smoke.problems(apostrophe, 200, "text/html", escaped) == []
 
 
 def test_it_retries_network_errors_and_server_errors_with_backoff_then_succeeds() -> None:
