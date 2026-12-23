@@ -9,6 +9,7 @@ or workflow event input.
 
 from __future__ import annotations
 
+import html
 import re
 import ssl
 import sys
@@ -35,10 +36,10 @@ TARGETS = (
     Target("https://bearingquest.com/", title="Projects | Bearing Quest"),
     Target("https://bearingquest.com/blog/", title="Blog | Bearing Quest"),
     Target(
-        "https://bearingquest.com/blog/standing-up-bearingquest-com.html",
+        "https://bearingquest.com/blog/keeping-a-career-record.html",
         title=(
-            "A website for the price of its domain: what GitHub and iCloud cover, and what "
-            "they leave to you | Bearing Quest"
+            "One career record, three AI projects, and a list of things I can't claim "
+            "| Bearing Quest"
         ),
     ),
     Target("https://bearingquest.com/blog/feed.xml", content_type="xml"),
@@ -104,7 +105,7 @@ def problems(target: Target, status: int, content_type: str, body: str) -> list[
         return [f"status {status}"]
     if target.title is not None:
         match = TITLE.search(body)
-        title = " ".join(match.group(1).split()) if match else None
+        title = " ".join(html.unescape(match.group(1)).split()) if match else None
         if title != target.title:
             found.append(f"title {title!r}")
         if not CSP.search(body):
