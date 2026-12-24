@@ -621,8 +621,14 @@ RESUME_LINES = (
         "a human gate."
     ),
     (
-        "Bearing Quest \u2014 Owner of this personal project family and the "
-        "BearingQuest GitHub organization."
+        "Owner, Bearing Quest (personal project family): set a written engineering "
+        "baseline of 59 per-repository controls for AI-generated code, had Claude "
+        "Code audit six repositories against it and close every failing control, and "
+        "approved every merge, release and settings change himself."
+    ),
+    (
+        "Published six technical posts at bearingquest.com/blog on governing AI "
+        "coding agents and reviewing AI-generated work; drafting AI-assisted."
     ),
     (
         "CISSP (ISC2) \u00b7 ITIL v3 Foundation (EXIN) \u00b7 ICAgile Certified "
