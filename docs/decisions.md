@@ -4,6 +4,7 @@ Newest first. Any change to the plan, an approved exception or a new tool gets a
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-24 | Bearing Register's home page label changes from 'In design' to 'In development'; the PRD's CAA row notes that Cloudflare Universal SSL is off. | Matches the risk-register README, the org profile and the career record. Universal SSL was turned off by Dusten on 23 Dec 2026; every record is DNS only, so nothing used it. |
 | 2026-12-23 | Every Risk Trainer link on the site, including the migrated posts, points to https://risktrainer.bearingquest.com and github.com/BearingQuest; R24 amended and R26 added (PRD v1.3). | Dusten, 23 Dec 2026: visitors see only current addresses. Only link targets change; the posts' wording, names and claims stay as published, and each change is listed in changes.md. The old addresses still redirect, so existing links elsewhere keep working. Requirements: R24, R26. |
 | 2026-12-21 | e2e image bumped to v1.66.0-noble@sha256:3bf4f79ee1a783259b966e0b6f5ec2275c50090afdcb08b12bb4cc03d53396d0 with playwright 1.66.0 (Dependabot #41). | Keeps the tie test's lock-and-image match. Digest read from the registry and confirmed with imagetools. Release over 7 days old on 2026-12-10. |
 | 2026-12-21 | docutils 0.23 → 0.23.1 (CVE-2026-144963, CVE-2026-144966) in #41. | pip-audit failed on main and on every PR. docutils is a build-time Pelican dependency. The fix release is over 7 days old (1 Dec 2026). |

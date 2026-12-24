@@ -77,7 +77,7 @@ Redirects, "moved" notices or canonical links for the old Blogger addresses: Dus
 | Asset | Threat | Control |
 |---|---|---|
 | bearingquest.com | Subdomain or domain takeover after a repo or Pages change | Org-level domain verification (TXT kept); no wildcard records; DNS-only records for GitHub; Pages kept off in other BearingQuest repos unless Dusten turns it on (confirmed off in every other repo, 16 Dec 2026) |
-| bearingquest.com | Certificate issued by an unexpected CA | CAA `0 issue "letsencrypt.org"` (added 14 Nov 2026) and `0 issue "amazon.com"` (added 22 Dec 2026, for the Risk Trainer subdomain's ACM certificate) |
+| bearingquest.com | Certificate issued by an unexpected CA | CAA `0 issue "letsencrypt.org"` (added 14 Nov 2026) and `0 issue "amazon.com"` (added 22 Dec 2026, for the Risk Trainer subdomain's ACM certificate); Cloudflare Universal SSL is off (23 Dec 2026), so Cloudflare adds no CAA records of its own |
 | bearingquest.com | Registrar or Cloudflare account takeover, DNS hijack | One Cloudflare account is both registrar and DNS host; 2FA, registrar lock and DNSSEC are on (confirmed 15 Dec 2026) |
 | Domain reputation | Email spoofing as @bearingquest.com | Mail is hosted by iCloud: its SPF, DKIM and DMARC (`p=quarantine`) records stay |
 | Site content | Defacement through a malicious or mistaken commit | R16; agent permission rules in `.claude/settings.json`; Claude apps limited to selected repos |
