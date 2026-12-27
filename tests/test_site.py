@@ -606,8 +606,8 @@ RESUME_LINES = (
     (
         ") \u2014 Specified and directed a local-first career-management CLI: "
         "encrypted vault, pluggable LLM backends, a local model chosen by measured "
-        "invented-fact rates, and a provenance-attested GitHub release; proof of "
-        "concept."
+        "invented-fact rates, and a provenance-attested GitHub release; "
+        "beta."
     ),
     (
         ") \u2014 Specified and directed a content-curation CLI, published on PyPI "
@@ -662,7 +662,7 @@ REPOS = "https://github.com/BearingQuest/"
 EXPECTED_CARDS = (
     ("Risk Trainer", "Live", ["https://risktrainer.bearingquest.com/", REPOS + "risk-trainer"]),
     ("Bearing Register", "In development", [REPOS + "risk-register"]),
-    ("QuestVector", "Proof of concept", [REPOS + "questvector"]),
+    ("QuestVector", "Beta", [REPOS + "questvector"]),
     ("QuestCast", "Personal use", [REPOS + "questcast"]),
     ("DossierNexus", "Planned", []),
 )
@@ -742,7 +742,7 @@ def test_r7_resume_has_the_sections_in_order_and_no_education() -> None:
     html = (ROOT / "resume.html").read_text(encoding="utf-8")
     headings = re.findall(r"<h2[^>]*>(.*?)</h2>", html)
     assert headings == ["Summary", "Experience", "Projects", "Certifications"]
-    assert "Last updated: 23 Dec 2026" in visible_text(ROOT / "resume.html")
+    assert "Last updated: 26 Dec 2026" in visible_text(ROOT / "resume.html")
 
 
 def test_r7_earlier_career_has_no_four_digit_year() -> None:
