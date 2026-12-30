@@ -627,8 +627,9 @@ RESUME_LINES = (
         "approved every merge, release and settings change himself."
     ),
     (
-        "Published six technical posts at bearingquest.com/blog on governing AI "
-        "coding agents and reviewing AI-generated work; drafting AI-assisted."
+        "Published seven technical posts at bearingquest.com/blog on governing AI "
+        "coding agents, software supply-chain security and risk-control ownership; "
+        "drafting AI-assisted."
     ),
     (
         "CISSP (ISC2) \u00b7 ITIL v3 Foundation (EXIN) \u00b7 ICAgile Certified "
@@ -742,7 +743,7 @@ def test_r7_resume_has_the_sections_in_order_and_no_education() -> None:
     html = (ROOT / "resume.html").read_text(encoding="utf-8")
     headings = re.findall(r"<h2[^>]*>(.*?)</h2>", html)
     assert headings == ["Summary", "Experience", "Projects", "Certifications"]
-    assert "Last updated: 26 Dec 2026" in visible_text(ROOT / "resume.html")
+    assert "Last updated: 29 Dec 2026" in visible_text(ROOT / "resume.html")
 
 
 def test_r7_earlier_career_has_no_four_digit_year() -> None:
