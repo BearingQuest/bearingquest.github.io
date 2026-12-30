@@ -586,6 +586,17 @@ main {
   color: var(--heading);
 }
 
+.post pre {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
 .resume section + section {
   padding-top: 2.25rem;
   border-top: 1px solid var(--border);

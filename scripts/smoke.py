@@ -36,9 +36,9 @@ TARGETS = (
     Target("https://bearingquest.com/", title="Projects | Bearing Quest"),
     Target("https://bearingquest.com/blog/", title="Blog | Bearing Quest"),
     Target(
-        "https://bearingquest.com/blog/keeping-a-career-record.html",
+        "https://bearingquest.com/blog/im-not-the-owner.html",
         title=(
-            "One career record, three AI projects, and a list of things I can't claim "
+            '"I\'m not the owner": what the comments column in a risk register is telling you '
             "| Bearing Quest"
         ),
     ),

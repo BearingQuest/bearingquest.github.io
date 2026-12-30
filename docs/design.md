@@ -57,6 +57,7 @@ A new color token in `site.css` needs a row here and a source in one of those tw
 - The post title (h1) is `clamp(2rem, 1.4rem + 2.5vw, 2.75rem)` with line-height 1.1; a post h2 is `clamp(1.4rem, 1.15rem + 1vw, 1.75rem)` with 3rem above. Both rules sit under `.post`, so the home page's larger h1 is unchanged. Headings stay in `--heading`.
 - The hero figure (class `post-hero`) shows as a banner strip: the image fills the column, `min(280px, 40vw)` tall, `object-fit: cover` and `object-position: center` so the compass stays in view. Its `width` and `height` attributes stay (R19); this is the one figure that doesn't use `height: auto`.
 - Tables (the migrated posts have them) sit in a `table-scroll` wrapper (`role="region"`, `tabindex="0"`, an `aria-label`) that scrolls sideways on a narrow screen, so the page itself never scrolls sideways (R14); the wrapper shows the same 3px `--focus` ring as other controls. A table is at least `40rem` wide at body size 0.95rem, with `--border` lines, 0.5rem 0.75rem cell padding and `--heading` header cells. No inline styles.
+- Code samples (`.post pre`) sit on `--surface` with a 1px `--border`, 0.5rem radius, at 0.875rem in `--text`, with no syntax colours. Long lines wrap (`pre-wrap`), so nothing scrolls sideways and no focus stop is needed (R14).
 - The publication date sits under the title, in the muted colour.
 - Orange (`--brand-accent`) is used only as decoration or for display text 24 px and up, as now.
 - Figures are drawn on a white card with a border, so they read in both themes and need no dark versions.

@@ -34,6 +34,8 @@ MIGRATED = {
 }
 # Images made with an AI tool, besides every file named "hero"; each needs a caption naming it.
 AI_GENERATED_IMAGES = {"shift-left-six-stages.png", "separation-of-duties-workflow.jpg"}
+# Images made with a tool other than Gemini, and the name their caption must carry.
+IMAGE_TOOLS = {"im-not-the-owner-hero.png": "claude"}
 BANNED_MEDIA_TAGS = {"audio", "video", "iframe", "embed", "object"}
 BANNED_HOSTS = ("blogspot.com", "blogger.com", "googleusercontent.com")
 
@@ -161,14 +163,16 @@ def test_r19_raster_images_are_small_jpeg_or_png_with_dimensions() -> None:
 
 def test_r19_ai_generated_images_have_a_caption_naming_the_tool() -> None:
     """R19: an image whose file name contains "hero", or that is listed in
-    AI_GENERATED_IMAGES, has a visible figcaption naming Gemini."""
+    AI_GENERATED_IMAGES, has a visible figcaption naming the tool that made it: Gemini, or
+    the tool IMAGE_TOOLS gives for that file."""
     seen = set()
     for page in post_pages():
         for attrs, caption in parse(page).images:
             name = Path(attrs.get("src") or "").name
             if "hero" in name.lower() or name in AI_GENERATED_IMAGES:
                 seen.add(name)
-                assert "gemini" in caption.lower(), f"{page.name}: {name} caption: {caption!r}"
+                tool = IMAGE_TOOLS.get(name, "gemini")
+                assert tool in caption.lower(), f"{page.name}: {name} caption: {caption!r}"
     assert seen >= AI_GENERATED_IMAGES, "a listed AI-generated image is not on any post"
     assert any("hero" in name for name in seen)
 
@@ -331,6 +335,10 @@ def paragraphs(body: str) -> list[str]:
     for block in re.split(r"\n\s*\n", body):
         block = block.strip()
         if not block or block.startswith(("#", "<")):
+            continue
+        if block.startswith("```"):
+            # A fenced code sample is literal text: its backticks, dashes and stars stay.
+            blocks.append(re.sub(r"\s+", " ", "\n".join(block.splitlines()[1:-1])).strip())
             continue
         if block.startswith("|"):
             for row in block.splitlines():
@@ -645,3 +653,14 @@ def test_r26_no_retired_project_addresses() -> None:
         text = path.read_text(encoding="utf-8").lower()
         found = [address for address in RETIRED_ADDRESSES if address in text]
         assert not found, f"{name}: {found}"
+
+
+def test_r14_code_samples_wrap_and_use_theme_tokens() -> None:
+    """R14: a code sample in a post wraps instead of scrolling sideways, and takes its
+    colours from the tokens, so it follows both themes."""
+    css = (ROOT / "assets/css/site.css").read_text(encoding="utf-8")
+    match = re.search(r"^\.post pre \{([^}]*)\}", css, re.MULTILINE)
+    assert match, "site.css has no .post pre rule"
+    assert "white-space: pre-wrap;" in match.group(1)
+    assert "background: var(--surface);" in match.group(1)
+    assert "overflow" not in match.group(1)
