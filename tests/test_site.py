@@ -662,7 +662,7 @@ ABOUT_LINES = (
 REPOS = "https://github.com/BearingQuest/"
 EXPECTED_CARDS = (
     ("Risk Trainer", "Live", ["https://risktrainer.bearingquest.com/", REPOS + "risk-trainer"]),
-    ("Bearing Register", "In development", [REPOS + "risk-register"]),
+    ("Bearing Register", "Alpha", [REPOS + "risk-register"]),
     ("QuestVector", "Beta", [REPOS + "questvector"]),
     ("QuestCast", "Personal use", [REPOS + "questcast"]),
     ("DossierNexus", "Planned", []),

@@ -4,6 +4,7 @@ Newest first. Any change to the plan, an approved exception or a new tool gets a
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | Bearing Register's home page label changes from 'In development' to 'Alpha'. | Matches the risk-register README and its first alpha release, 0.1.0a1 (31 Dec 2026); label approved by Dusten, 31 Dec 2026. The career record is updated separately. Requirements: R4. |
 | 2026-12-29 | Code samples in posts get a `.post pre` rule: theme tokens, no syntax colours, long lines wrap. | "I'm not the owner" is the first post with code samples. Wrapping keeps the page from scrolling sideways on a phone without adding a scrolling region and its focus stop. Requirements: R14. |
 | 2026-12-29 | The header image of "I'm not the owner" was drawn with Claude and says so; the R19 caption test looks up the tool for each file, with Gemini as the default (Dusten approved the image, 29 Dec 2026). | R19 asks for the tool that made the image; the test accepted only Gemini. It's a PNG, not an SVG, so its lettering doesn't depend on the reader's fonts. Requirements: R19. |
 | 2026-12-27 | e2e image bumped to v1.66.1-noble@sha256:1d5f6a9023d01cfbde83df74ac04bd7993bdde2ca3533ae78d1d06db8a2bc9f2 with playwright 1.66.1 (Dependabot #52). | Keeps the tie test's lock-and-image match. Digest is the manifest list (index) digest, read from the registry and confirmed with imagetools, which lists linux/amd64 and linux/arm64. Release over 7 days old: playwright 1.66.1 published on PyPI 18 Dec 2026. |
